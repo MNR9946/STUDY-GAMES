@@ -1,0 +1,4503 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>അറബി പഠന ഗെയിമുകൾ | ألعاب تعلم العربية | KATF</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Noto+Naskh+Arabic:wght@500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --sky1:#0ea5e9;
+  --sky2:#38bdf8;
+  --sky3:#7dd3fc;
+  --sky4:#bae6fd;
+  --sun:#ffd93d;
+  --coral:#ff6b6b;
+  --mint:#2ee6a6;
+  --grape:#a78bfa;
+  --ink:#0b3556;
+  --card:rgba(255,255,255,0.85);
+  --card-border:rgba(255,255,255,0.6);
+  --font-ml:'Manjari', sans-serif;
+  --font-ar:'Noto Naskh Arabic', serif;
+  --font-en:'Poppins', sans-serif;
+}
+
+*{box-sizing:border-box;}
+
+html,body{
+  margin:0;
+  min-height:100vh;
+  font-family:var(--font-ml);
+  color:var(--ink);
+  overflow-x:hidden;
+}
+
+body{
+  position:relative;
+  background:linear-gradient(160deg,#0284c7 0%,#0ea5e9 25%,#38bdf8 50%,#7dd3fc 75%,#bae6fd 100%);
+  background-size:200% 200%;
+  animation:skyShift 14s ease-in-out infinite;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+@keyframes skyShift{
+  0%{background-position:0% 0%;}
+  50%{background-position:100% 100%;}
+  100%{background-position:0% 0%;}
+}
+
+.arabic{font-family:'Noto Naskh Arabic','Manjari',sans-serif;font-weight:700;direction:rtl;}
+.en-font{font-family:var(--font-en);}
+
+/* ---- shimmering sky particles ---- */
+.sky-fx{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;}
+.sparkle{
+  position:absolute;
+  width:6px;height:6px;
+  background:#fff;
+  border-radius:50%;
+  opacity:.8;
+  filter:drop-shadow(0 0 6px #fff);
+  animation:twinkle 3.2s ease-in-out infinite;
+}
+@keyframes twinkle{
+  0%,100%{opacity:.15; transform:scale(.6);}
+  50%{opacity:1; transform:scale(1.3);}
+}
+.cloud{
+  position:absolute;
+  background:rgba(255,255,255,0.55);
+  border-radius:50%;
+  filter:blur(1px);
+  animation:drift linear infinite;
+}
+@keyframes drift{
+  from{transform:translateX(-20vw);}
+  to{transform:translateX(120vw);}
+}
+.sun-glow{
+  position:absolute; top:-80px; right:-80px;
+  width:260px;height:260px;border-radius:50%;
+  background:radial-gradient(circle,var(--sun) 0%,rgba(255,217,61,0) 70%);
+  animation:pulseGlow 5s ease-in-out infinite;
+}
+@keyframes pulseGlow{
+  0%,100%{opacity:.7; transform:scale(1);}
+  50%{opacity:1; transform:scale(1.15);}
+}
+
+/* ---- header / top bar ---- */
+.topbar-wrap{
+  position:relative; z-index:3;
+  display:flex; justify-content:center;
+  padding:14px 16px 4px;
+}
+.control-panel{
+  width:100%; max-width:1100px;
+  background:var(--card);
+  border:3px solid var(--card-border);
+  border-radius:28px;
+  padding:14px 22px;
+  box-shadow:0 14px 34px rgba(2,60,94,0.28);
+}
+.brand-line{
+  text-align:center;
+  font-family:var(--font-en);
+  font-weight:800;
+  letter-spacing:1px;
+  font-size:13px;
+  color:var(--ink);
+  background:linear-gradient(90deg,#fff7d6,#eaf7ff);
+  border:2px solid var(--sun);
+  border-radius:14px;
+  padding:5px 12px;
+  margin:0 auto 12px;
+  display:inline-block;
+  box-shadow:0 4px 0 rgba(2,60,94,.15);
+}
+.brand-line-row{text-align:center;}
+.controls-row{
+  display:flex; align-items:center; justify-content:space-between;
+  gap:10px; flex-wrap:wrap;
+}
+.nav-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  background:#fff;
+  border:2px solid var(--card-border);
+  color:var(--ink);
+  font-family:var(--font-ml);font-weight:700;font-size:15px;
+  padding:10px 18px;border-radius:999px;
+  cursor:pointer;
+  box-shadow:0 6px 0 rgba(2,60,94,0.25), 0 10px 20px rgba(2,60,94,0.15);
+  transition:transform .15s ease, box-shadow .15s ease;
+  text-decoration:none;
+}
+#home-btn, #back-btn, #reset-btn{
+  font-family:var(--font-en);
+  font-size:14px;
+  letter-spacing:.4px;
+  text-transform:uppercase;
+}
+.nav-btn:hover{transform:translateY(-3px);}
+.nav-btn:active{transform:translateY(2px); box-shadow:0 2px 0 rgba(2,60,94,0.25);}
+
+.score-box{
+  display:flex; gap:10px; flex-wrap:wrap;
+  background:#fff;
+  border:2px solid var(--card-border);
+  border-radius:20px;
+  padding:8px 16px;
+  box-shadow:0 8px 24px rgba(2,60,94,0.2);
+  font-weight:700;
+  font-family:var(--font-en);
+}
+.score-box .pill{
+  display:flex;align-items:center;gap:6px;
+  padding:4px 10px;border-radius:14px;
+  background:rgba(255,255,255,.6);
+  text-transform:uppercase; font-size:13px; letter-spacing:.4px;
+}
+.score-box .val{color:var(--coral); font-size:18px;}
+#reset-btn{background:linear-gradient(135deg,#fff,#ffe9e9);}
+
+/* ---- main content ---- */
+main{position:relative;z-index:2; flex:1; padding:10px 18px 40px;}
+
+.game-header{
+  text-align:center;
+  margin:6px auto 22px;
+  max-width:900px;
+}
+.game-header h1{
+  font-family:var(--font-ml);
+  font-weight:700;
+  font-size:clamp(26px,4vw,42px);
+  color:#fff;
+  text-shadow:0 4px 0 rgba(2,60,94,.35), 0 10px 30px rgba(2,60,94,.4);
+  margin:6px 0 2px;
+  animation:popIn .6s ease;
+}
+.game-header .arabic-title{
+  font-size:clamp(22px,3.4vw,34px);
+  color:var(--sun);
+  text-shadow:0 3px 0 rgba(2,60,94,.4);
+}
+.game-header .en-title{
+  font-family:var(--font-en);
+  font-weight:600;
+  font-size:clamp(15px,2vw,19px);
+  color:#eafaff;
+  letter-spacing:.5px;
+  margin-top:2px;
+}
+.game-header .subtitle{
+  font-family:var(--font-ml);
+  color:#eafaff;
+  font-size:16px;
+  background:rgba(2,60,94,.28);
+  display:inline-block;
+  padding:8px 18px;border-radius:16px;
+  margin-top:8px;
+  max-width:700px;
+}
+@keyframes popIn{
+  0%{transform:scale(.7); opacity:0;}
+  70%{transform:scale(1.06);}
+  100%{transform:scale(1); opacity:1;}
+}
+
+.stage{
+  max-width:1000px;margin:0 auto;
+  background:var(--card);
+  border:3px solid var(--card-border);
+  border-radius:28px;
+  padding:26px;
+  box-shadow:0 20px 50px rgba(2,60,94,.35);
+  min-height:360px;
+  position:relative;
+  overflow:hidden;
+}
+
+.progress-wrap{
+  max-width:1000px;margin:0 auto 10px;
+  background:rgba(255,255,255,.5);
+  border-radius:999px; height:14px; overflow:hidden;
+  border:2px solid rgba(255,255,255,.7);
+}
+.progress-bar{
+  height:100%;
+  background:linear-gradient(90deg,var(--mint),var(--sky1));
+  width:0%;
+  transition:width .4s ease;
+}
+
+/* buttons / options */
+.opt-grid{display:grid; gap:14px; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); margin-top:18px;}
+.opt-btn{
+  background:linear-gradient(160deg,#fff,#eaf7ff);
+  border:3px solid var(--sky3);
+  border-radius:18px;
+  padding:16px 10px;
+  
+  font-size:26px;
+  cursor:pointer;
+  transition:transform .15s ease, box-shadow .15s ease, background .2s;
+  box-shadow:0 6px 0 rgba(2,60,94,.2);
+}
+.opt-btn:hover{transform:translateY(-4px) scale(1.03);}
+.opt-btn.correct{background:linear-gradient(160deg,#d4ffe0,#a6f4c1); border-color:var(--mint); animation:bounce .5s;}
+.opt-btn.wrong{background:linear-gradient(160deg,#ffdcdc,#ffb3b3); border-color:var(--coral); animation:shake .5s;}
+@keyframes bounce{0%,100%{transform:scale(1);}50%{transform:scale(1.12);}}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-8px);}75%{transform:translateX(8px);}}
+
+.prompt-box{
+  text-align:center;
+  font-size:clamp(30px,5vw,54px);
+  
+  color:var(--ink);
+  margin:10px 0 4px;
+  min-height:70px;
+}
+.prompt-sub{text-align:center;color:#3b6a8a;font-weight:600;margin-bottom:6px;}
+
+.emoji-tile{font-size:60px;}
+
+.speak-btn{
+  display:block;margin:0 auto 10px;
+  background:var(--sun); border:none; border-radius:50%;
+  width:64px;height:64px;font-size:28px;cursor:pointer;
+  box-shadow:0 6px 0 #d1a500;
+}
+.speak-btn:active{transform:translateY(3px); box-shadow:0 2px 0 #d1a500;}
+
+/* match / sequence grids */
+.pair-grid{display:grid; grid-template-columns:1fr 1fr; gap:24px; margin-top:16px;}
+.pair-col{display:flex; flex-direction:column; gap:12px;}
+.pair-item{
+  background:#fff; border:3px solid var(--sky3); border-radius:16px;
+  padding:14px; text-align:center; cursor:pointer;  font-size:22px;
+  transition:all .15s ease;
+}
+.pair-item.selected{border-color:var(--sun); background:#fff7d6;}
+.pair-item.matched{background:#d4ffe0; border-color:var(--mint); cursor:default;}
+
+.seq-row{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:20px; min-height:70px;
+  border:3px dashed var(--sky3); border-radius:16px; padding:12px;}
+.seq-pool{display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:18px;}
+.seq-tile{
+  background:linear-gradient(160deg,#fff,#eaf7ff); border:3px solid var(--sky2); border-radius:14px;
+  padding:12px 18px;  font-size:24px; cursor:pointer;
+  box-shadow:0 5px 0 rgba(2,60,94,.2);
+}
+.seq-tile.placed{opacity:.35; pointer-events:none;}
+
+.basket-row{display:flex; gap:20px; justify-content:center; margin-top:20px; flex-wrap:wrap;}
+.basket{
+  flex:1; min-width:160px; min-height:150px;
+  background:rgba(255,255,255,.6); border:3px dashed var(--sky2); border-radius:18px;
+  padding:14px; text-align:center; font-weight:700;
+}
+.basket.drop-hover{background:#fff7d6; border-color:var(--sun);}
+.sort-pool{display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-top:20px;}
+.sort-tile{
+  background:#fff; border:3px solid var(--sky3); border-radius:16px; padding:12px;
+  cursor:grab; font-size:34px; text-align:center; min-width:70px;
+}
+.sort-tile.gone{display:none;}
+
+.feedback{
+  text-align:center; font-size:22px; font-weight:800; margin-top:16px; min-height:30px;
+}
+.feedback.good{color:#0a8f4a;}
+.feedback.bad{color:#c0392b;}
+
+.end-screen{text-align:center; padding:20px;}
+.end-screen h2{font-size:34px; color:var(--ink);}
+.end-screen .big-score{font-size:60px; color:var(--coral); font-weight:800;}
+.play-again{
+  margin-top:18px; background:linear-gradient(135deg,var(--mint),var(--sky1)); color:#fff; border:none;
+  padding:14px 28px; border-radius:16px; font-weight:800; font-size:18px; cursor:pointer;
+  box-shadow:0 8px 0 rgba(2,60,94,.3);
+}
+
+footer{
+  position:relative; z-index:2;
+  text-align:center; color:#eafaff; padding:16px;
+  font-family:var(--font-en);
+  font-weight:700; letter-spacing:.5px;
+  text-transform:uppercase;
+  text-shadow:0 2px 6px rgba(2,60,94,.5);
+}
+
+/* confetti */
+.confetti-piece{
+  position:fixed; top:-20px; width:10px;height:16px; z-index:50; border-radius:2px;
+  animation:fall linear forwards;
+}
+@keyframes fall{ to{ transform:translateY(110vh) rotate(360deg); opacity:.9;} }
+
+/* home page grid */
+.home-hero{
+  text-align:center; max-width:900px; margin:10px auto 30px;
+}
+.home-hero h1{
+  font-family:var(--font-ml);
+  font-weight:700;
+  font-size:clamp(30px,5vw,52px); color:#fff;
+  text-shadow:0 5px 0 rgba(2,60,94,.35), 0 14px 34px rgba(2,60,94,.4);
+  animation:floatY 4s ease-in-out infinite;
+}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.home-hero .arabic{font-size:clamp(26px,4vw,40px); color:var(--sun); text-shadow:0 3px 0 rgba(2,60,94,.4);}
+.home-hero p{font-family:var(--font-ml); color:#eafaff; font-size:17px; margin-top:10px;}
+
+.game-grid{
+  max-width:1200px;margin:0 auto; display:grid; gap:18px;
+  grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+}
+.game-card{
+  background:var(--card); border:3px solid var(--card-border); border-radius:22px;
+  padding:18px; text-decoration:none; color:var(--ink); position:relative; overflow:hidden;
+  box-shadow:0 10px 26px rgba(2,60,94,.25);
+  transition:transform .2s ease, box-shadow .2s ease;
+  display:flex; flex-direction:column; gap:6px; min-height:150px;
+}
+.game-card:hover{transform:translateY(-6px) rotate(-.5deg); box-shadow:0 16px 34px rgba(2,60,94,.35);}
+.game-card .num{
+  position:absolute; top:10px; right:14px; font-weight:800; color:var(--sky2); font-size:14px;
+  font-family:var(--font-en);
+  background:#fff; padding:2px 10px; border-radius:10px;
+}
+.game-card .icon{font-size:34px;}
+.game-card .ar{ font-family:var(--font-ar); font-weight:700; font-size:19px; color:var(--ink); direction:rtl;}
+.game-card .ml{font-family:var(--font-ml); font-weight:700; font-size:16px;}
+.game-card .en{font-family:var(--font-en); font-size:13px; color:#3b6a8a; font-weight:600;}
+
+@media (max-width:640px){
+  .pair-grid{grid-template-columns:1fr 1fr; gap:12px;}
+  .stage{padding:16px;}
+}
+
+
+#home-section{display:block;}
+#game-section{display:none;}
+.home-hero{margin-top:6px;}
+
+/* balloon game */
+#balloon-field{ position:relative; width:100%; height:480px; overflow:hidden; border-radius:20px;
+  background:linear-gradient(180deg,#8fd9ff 0%, #d6f3ff 100%); border:3px solid #fff; }
+.target-panel{ text-align:center; margin-bottom:10px; }
+.target-letter{ display:inline-block; font-size:56px; background:#fff;
+  border:4px solid var(--sun); border-radius:20px; padding:6px 26px; box-shadow:0 8px 0 rgba(2,60,94,.25); }
+.balloon{ position:absolute; bottom:-140px; width:86px; height:104px;
+  border-radius:50% 50% 50% 50% / 60% 60% 40% 40%; display:flex; align-items:center; justify-content:center;
+  font-size:34px; color:#fff; font-weight:700; cursor:pointer;
+  text-shadow:0 2px 3px rgba(0,0,0,.3); animation:riseUp linear forwards;
+  box-shadow:inset -8px -10px 0 rgba(255,255,255,.18); }
+.balloon::after{ content:''; position:absolute; bottom:-16px; left:50%; transform:translateX(-50%);
+  width:2px; height:18px; background:rgba(255,255,255,.7); }
+@keyframes riseUp{ from{transform:translateY(0) translateX(0);} to{transform:translateY(-620px) translateX(var(--drift,0px));} }
+.pop{animation:popOut .35s forwards !important;}
+@keyframes popOut{ to{ transform:scale(1.7); opacity:0; } }
+.timer-pill{font-weight:800;}
+
+/* runner */
+#runner-field{ position:relative; width:100%; height:420px; overflow:hidden; border-radius:20px; border:3px solid #fff;
+  background:repeating-linear-gradient(90deg,#bfe9ff,#bfe9ff 40px,#aee0fb 40px,#aee0fb 80px); }
+.runner-word{ position:absolute; top:var(--lane,20%); background:#fff; border:3px solid var(--sky2); border-radius:14px;
+  padding:10px 18px; font-size:24px; cursor:pointer; box-shadow:0 6px 0 rgba(2,60,94,.2);
+  animation:runLeft linear forwards; right:-220px; }
+@keyframes runLeft{ to{ right:110%; } }
+.runner-word.hit{animation:none !important; transform:scale(1.4); opacity:0; transition:.3s;}
+
+/* tracing */
+.trace-wrap{display:flex; flex-direction:column; align-items:center; gap:14px;}
+#trace-canvas{ touch-action:none; background:#fff; border-radius:20px; border:4px dashed var(--sky2);
+  box-shadow:0 8px 20px rgba(2,60,94,.2); cursor:crosshair; max-width:100%; }
+.trace-controls{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;}
+
+/* crossword */
+.clue-card{ background:#fff; border:3px solid var(--sky3); border-radius:18px; padding:16px; margin:14px 0;
+  box-shadow:0 6px 0 rgba(2,60,94,.15); }
+.clue-text{font-weight:700; margin-bottom:10px; color:var(--ink); direction:rtl;}
+.boxes{display:flex; gap:8px; direction:rtl; flex-wrap:wrap;}
+.box-input{ width:52px; height:56px; text-align:center; font-size:26px;
+  border:3px solid var(--sky2); border-radius:10px; background:#f4fbff; }
+.box-input.good{background:#d4ffe0; border-color:var(--mint);}
+.box-input.bad{background:#ffdcdc; border-color:var(--coral);}
+.check-row{margin-top:10px;}
+
+</style>
+</head>
+<body>
+
+<div id="home-section">
+  <main>
+    <div class="home-hero">
+      <div class="arabic">ألعاب تعلم اللغة العربية</div>
+      <h1>അറബി പഠന ഗെയിമുകൾ</h1>
+      <p>Arabic Learning Games &mdash; ക്ലാസ് 1 മുതൽ 7 വരെയുള്ള കുട്ടികൾക്കായി 31 രസകരമായ ഗെയിമുകൾ. ഏതെങ്കിലും ഗെയിം തിരഞ്ഞെടുത്ത് കളി തുടങ്ങൂ!</p>
+    </div>
+    <div class="game-grid">
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g01')" onkeypress="if(event.key==='Enter')showGame('g01')">
+        <div class="num">#1</div>
+        <div class="icon">🎈</div>
+        <div class="ar arabic">مسابقة البالونات</div>
+        <div class="ml">ബലൂൺ അക്ഷര ഗെയിം</div>
+        <div class="en">Balloon Letters</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g02')" onkeypress="if(event.key==='Enter')showGame('g02')">
+        <div class="num">#2</div>
+        <div class="icon">🔤</div>
+        <div class="ar arabic">مسابقة الحروف</div>
+        <div class="ml">അക്ഷര മത്സരം</div>
+        <div class="en">Alphabet Match</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g03')" onkeypress="if(event.key==='Enter')showGame('g03')">
+        <div class="num">#3</div>
+        <div class="icon">🔊</div>
+        <div class="ar arabic">استمع واختر</div>
+        <div class="ml">കേട്ട് തിരഞ്ഞെടുക്കുക</div>
+        <div class="en">Sound & Letter</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g04')" onkeypress="if(event.key==='Enter')showGame('g04')">
+        <div class="num">#4</div>
+        <div class="icon">🧩</div>
+        <div class="ar arabic">تركيب الحروف</div>
+        <div class="ml">അക്ഷര നിർമ്മാണം</div>
+        <div class="en">Letter Jigsaw</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g05')" onkeypress="if(event.key==='Enter')showGame('g05')">
+        <div class="num">#5</div>
+        <div class="icon">🌷</div>
+        <div class="ar arabic">حديقة الحروف</div>
+        <div class="ml">അക്ഷര തോട്ടം</div>
+        <div class="en">Letter Garden</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g06')" onkeypress="if(event.key==='Enter')showGame('g06')">
+        <div class="num">#6</div>
+        <div class="icon">✍️</div>
+        <div class="ar arabic">اكتب الحرف</div>
+        <div class="ml">അക്ഷരം എഴുതുക</div>
+        <div class="en">Letter Tracing</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g07')" onkeypress="if(event.key==='Enter')showGame('g07')">
+        <div class="num">#7</div>
+        <div class="icon">🧱</div>
+        <div class="ar arabic">تكوين الكلمات</div>
+        <div class="ml">വാക്കുകൾ നിർമ്മിക്കുക</div>
+        <div class="en">Word Builder</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g08')" onkeypress="if(event.key==='Enter')showGame('g08')">
+        <div class="num">#8</div>
+        <div class="icon">〰️</div>
+        <div class="ar arabic">لعبة الحركات</div>
+        <div class="ml">ഹറകാത്ത് ഗെയിം</div>
+        <div class="en">Harakat Game</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g09')" onkeypress="if(event.key==='Enter')showGame('g09')">
+        <div class="num">#9</div>
+        <div class="icon">🖼️</div>
+        <div class="ar arabic">الصورة والكلمة</div>
+        <div class="ml">ചിത്രവും വാക്കും</div>
+        <div class="en">Picture & Word</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g10')" onkeypress="if(event.key==='Enter')showGame('g10')">
+        <div class="num">#10</div>
+        <div class="icon">✏️</div>
+        <div class="ar arabic">املأ الفراغ</div>
+        <div class="ml">വിട്ടുപോയത് പൂരിപ്പിക്കുക</div>
+        <div class="en">Fill in the Blanks</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g11')" onkeypress="if(event.key==='Enter')showGame('g11')">
+        <div class="num">#11</div>
+        <div class="icon">🏃</div>
+        <div class="ar arabic">سباق الكلمات</div>
+        <div class="ml">വാക്ക് ഓട്ടം</div>
+        <div class="en">Word Runner</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g12')" onkeypress="if(event.key==='Enter')showGame('g12')">
+        <div class="num">#12</div>
+        <div class="icon">👆</div>
+        <div class="ar arabic">هذا وهذه</div>
+        <div class="ml">ഹാദാ - ഹാദിഹി</div>
+        <div class="en">Haadaa & Haadihi</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g13')" onkeypress="if(event.key==='Enter')showGame('g13')">
+        <div class="num">#13</div>
+        <div class="icon">🧑‍🤝‍🧑</div>
+        <div class="ar arabic">أنت وأنتِ</div>
+        <div class="ml">അൻ്റ - അൻ്തി</div>
+        <div class="en">Anta & Anti</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g14')" onkeypress="if(event.key==='Enter')showGame('g14')">
+        <div class="num">#14</div>
+        <div class="icon">🏡</div>
+        <div class="ar arabic">هذا بيتي</div>
+        <div class="ml">ഇത് എൻ്റെ വീടാണ്</div>
+        <div class="en">This is My...</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g15')" onkeypress="if(event.key==='Enter')showGame('g15')">
+        <div class="num">#15</div>
+        <div class="icon">🧩</div>
+        <div class="ar arabic">لعبة الضمائر</div>
+        <div class="ml">സർവ്വനാമ ഗെയിം</div>
+        <div class="en">Pronoun Puzzle</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g16')" onkeypress="if(event.key==='Enter')showGame('g16')">
+        <div class="num">#16</div>
+        <div class="icon">📝</div>
+        <div class="ar arabic">كون جملة</div>
+        <div class="ml">വാചകം ഉണ്ടാക്കുക</div>
+        <div class="en">Sentence Maker</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g17')" onkeypress="if(event.key==='Enter')showGame('g17')">
+        <div class="num">#17</div>
+        <div class="icon">👨‍👩‍👧‍👦</div>
+        <div class="ar arabic">شجرة العائلة</div>
+        <div class="ml">കുടുംബം</div>
+        <div class="en">Family Tree</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g18')" onkeypress="if(event.key==='Enter')showGame('g18')">
+        <div class="num">#18</div>
+        <div class="icon">🎨</div>
+        <div class="ar arabic">ألواني الجميلة</div>
+        <div class="ml">എൻ്റെ മനോഹരമായ നിറങ്ങൾ</div>
+        <div class="en">Colors Game</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g19')" onkeypress="if(event.key==='Enter')showGame('g19')">
+        <div class="num">#19</div>
+        <div class="icon">🍎</div>
+        <div class="ar arabic">الفواكه والخضروات</div>
+        <div class="ml">പഴങ്ങളും പച്ചക്കറികളും</div>
+        <div class="en">Fruits & Veggies</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g20')" onkeypress="if(event.key==='Enter')showGame('g20')">
+        <div class="num">#20</div>
+        <div class="icon">🦁</div>
+        <div class="ar arabic">أصوات الحيوانات</div>
+        <div class="ml">മൃഗങ്ങളുടെ ശബ്ദം</div>
+        <div class="en">Animals Quiz</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g21')" onkeypress="if(event.key==='Enter')showGame('g21')">
+        <div class="num">#21</div>
+        <div class="icon">🧍</div>
+        <div class="ar arabic">أعضاء جسمي</div>
+        <div class="ml">ശരീരഭാഗങ്ങൾ</div>
+        <div class="en">Body Parts</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g22')" onkeypress="if(event.key==='Enter')showGame('g22')">
+        <div class="num">#22</div>
+        <div class="icon">🔢</div>
+        <div class="ar arabic">المفرد والجمع</div>
+        <div class="ml">ഏകവചനവും ബഹുവചനവും</div>
+        <div class="en">Singular & Plural</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g23')" onkeypress="if(event.key==='Enter')showGame('g23')">
+        <div class="num">#23</div>
+        <div class="icon">↔️</div>
+        <div class="ar arabic">الكلمات المتضادة</div>
+        <div class="ml">വിപരീത പദങ്ങൾ</div>
+        <div class="en">Opposites</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g24')" onkeypress="if(event.key==='Enter')showGame('g24')">
+        <div class="num">#24</div>
+        <div class="icon">🔢</div>
+        <div class="ar arabic">الأرقام العربية</div>
+        <div class="ml">അറബി അക്കങ്ങൾ</div>
+        <div class="en">Numbers 1-10</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g25')" onkeypress="if(event.key==='Enter')showGame('g25')">
+        <div class="num">#25</div>
+        <div class="icon">🕐</div>
+        <div class="ar arabic">يومياتي</div>
+        <div class="ml">എൻ്റെ ദിനചര്യ</div>
+        <div class="en">Daily Routine</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g26')" onkeypress="if(event.key==='Enter')showGame('g26')">
+        <div class="num">#26</div>
+        <div class="icon">📚</div>
+        <div class="ar arabic">اقرأ وافهم</div>
+        <div class="ml">വായിച്ച് മനസ്സിലാക്കുക</div>
+        <div class="en">Reading Comprehension</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g27')" onkeypress="if(event.key==='Enter')showGame('g27')">
+        <div class="num">#27</div>
+        <div class="icon">⏳</div>
+        <div class="ar arabic">الفعل الماضي والمضارع</div>
+        <div class="ml">ഭൂതകാലവും വർത്തമാനകാലവും</div>
+        <div class="en">Verbs Quiz</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g28')" onkeypress="if(event.key==='Enter')showGame('g28')">
+        <div class="num">#28</div>
+        <div class="icon">📍</div>
+        <div class="ar arabic">حروف الجر</div>
+        <div class="ml">ഫി, അലാ, മിൻ</div>
+        <div class="en">Prepositions</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g29')" onkeypress="if(event.key==='Enter')showGame('g29')">
+        <div class="num">#29</div>
+        <div class="icon">🏆</div>
+        <div class="ar arabic">مسابقة المعلومات</div>
+        <div class="ml">അറബിക് ക്വിസ്</div>
+        <div class="en">Quiz Master</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g30')" onkeypress="if(event.key==='Enter')showGame('g30')">
+        <div class="num">#30</div>
+        <div class="icon">🔠</div>
+        <div class="ar arabic">الكلمات المتقاطعة</div>
+        <div class="ml">ക്രോസ്‌വേഡ്</div>
+        <div class="en">Arabic Crossword</div>
+      </div>
+      <div class="game-card" role="button" tabindex="0" onclick="showGame('g31')" onkeypress="if(event.key==='Enter')showGame('g31')">
+        <div class="num">#31</div>
+        <div class="icon">💬</div>
+        <div class="ar arabic">الحوار اليومي</div>
+        <div class="ml">അഭിമുഖ സംഭാഷണം</div>
+        <div class="en">Dialogue Builder</div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div id="game-section">
+  <main>
+    <div class="game-header">
+      <div class="arabic-title arabic" id="gh-arabic"></div>
+      <h1 id="gh-title"></h1>
+      <div class="en-title" id="gh-english"></div>
+      <div class="subtitle" id="gh-desc"></div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="stage" id="stage"></div>
+  </main>
+</div>
+
+<script>
+const GAME_REGISTRY = {
+  "g01": {
+    "title": {
+      "titleMl": "ബലൂൺ അക്ഷര ഗെയിം",
+      "titleAr": "مسابقة البالونات",
+      "titleEn": "Balloon Letters",
+      "desc": ""
+    },
+    "engine": "custom"
+  },
+  "g02": {
+    "title": {
+      "titleMl": "അക്ഷര മത്സരം",
+      "titleAr": "مسابقة الحروف",
+      "titleEn": "Alphabet Match",
+      "desc": "അറബി അക്ഷരങ്ങൾ ശരിയായ ക്രമത്തിൽ അടുക്കുക"
+    },
+    "engine": "sequence",
+    "config": {
+      "titleMl": "അക്ഷര മത്സരം",
+      "titleAr": "مسابقة الحروف",
+      "desc": "അറബി അക്ഷരങ്ങൾ ശരിയായ ക്രമത്തിൽ അടുക്കുക",
+      "items": [
+        {
+          "tiles": [
+            "ا",
+            "ب",
+            "ت",
+            "ث",
+            "ج"
+          ],
+          "hint": "അക്ഷരങ്ങൾ ക്രമത്തിൽ അടുക്കുക"
+        },
+        {
+          "tiles": [
+            "ح",
+            "خ",
+            "د",
+            "ذ",
+            "ر"
+          ],
+          "hint": "അക്ഷരങ്ങൾ ക്രമത്തിൽ അടുക്കുക"
+        },
+        {
+          "tiles": [
+            "ز",
+            "س",
+            "ش",
+            "ص",
+            "ض"
+          ],
+          "hint": "അക്ഷരങ്ങൾ ക്രമത്തിൽ അടുക്കുക"
+        },
+        {
+          "tiles": [
+            "ط",
+            "ظ",
+            "ع",
+            "غ",
+            "ف"
+          ],
+          "hint": "അക്ഷരങ്ങൾ ക്രമത്തിൽ അടുക്കുക"
+        },
+        {
+          "tiles": [
+            "ق",
+            "ك",
+            "ل",
+            "م",
+            "ن"
+          ],
+          "hint": "അക്ഷരങ്ങൾ ക്രമത്തിൽ അടുക്കുക"
+        },
+        {
+          "tiles": [
+            "ه",
+            "و",
+            "ي"
+          ],
+          "hint": "അക്ഷരങ്ങൾ ക്രമത്തിൽ അടുക്കുക"
+        }
+      ]
+    }
+  },
+  "g03": {
+    "title": {
+      "titleMl": "കേട്ട് തിരഞ്ഞെടുക്കുക",
+      "titleAr": "استمع واختر",
+      "titleEn": "Sound & Letter",
+      "desc": "ശബ്ദം കേട്ട് ശരിയായ അക്ഷരം തിരഞ്ഞെടുക്കുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "കേട്ട് തിരഞ്ഞെടുക്കുക",
+      "titleAr": "استمع واختر",
+      "desc": "ശബ്ദം കേട്ട് ശരിയായ അക്ഷരം തിരഞ്ഞെടുക്കുക",
+      "promptLabel": "🔊 കേൾക്കൂ, ശരിയായ അക്ഷരം തിരഞ്ഞെടുക്കൂ",
+      "items": [
+        {
+          "prompt": "?",
+          "speak": "ج",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "ج",
+              "correct": true
+            },
+            {
+              "label": "ف",
+              "correct": false
+            },
+            {
+              "label": "ق",
+              "correct": false
+            },
+            {
+              "label": "ا",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "ن",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "ن",
+              "correct": true
+            },
+            {
+              "label": "ق",
+              "correct": false
+            },
+            {
+              "label": "ر",
+              "correct": false
+            },
+            {
+              "label": "د",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "ت",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "ت",
+              "correct": true
+            },
+            {
+              "label": "ه",
+              "correct": false
+            },
+            {
+              "label": "ج",
+              "correct": false
+            },
+            {
+              "label": "ص",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "ر",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "ر",
+              "correct": true
+            },
+            {
+              "label": "ا",
+              "correct": false
+            },
+            {
+              "label": "ي",
+              "correct": false
+            },
+            {
+              "label": "و",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "ث",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "ث",
+              "correct": true
+            },
+            {
+              "label": "ي",
+              "correct": false
+            },
+            {
+              "label": "ن",
+              "correct": false
+            },
+            {
+              "label": "ا",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "ك",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "ك",
+              "correct": true
+            },
+            {
+              "label": "ع",
+              "correct": false
+            },
+            {
+              "label": "خ",
+              "correct": false
+            },
+            {
+              "label": "ف",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "ق",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "ق",
+              "correct": true
+            },
+            {
+              "label": "ا",
+              "correct": false
+            },
+            {
+              "label": "م",
+              "correct": false
+            },
+            {
+              "label": "د",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "د",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "د",
+              "correct": true
+            },
+            {
+              "label": "ك",
+              "correct": false
+            },
+            {
+              "label": "ل",
+              "correct": false
+            },
+            {
+              "label": "ن",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "ش",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "ش",
+              "correct": true
+            },
+            {
+              "label": "د",
+              "correct": false
+            },
+            {
+              "label": "ع",
+              "correct": false
+            },
+            {
+              "label": "ي",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "خ",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "خ",
+              "correct": true
+            },
+            {
+              "label": "ر",
+              "correct": false
+            },
+            {
+              "label": "ك",
+              "correct": false
+            },
+            {
+              "label": "ش",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "م",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "م",
+              "correct": true
+            },
+            {
+              "label": "ا",
+              "correct": false
+            },
+            {
+              "label": "ف",
+              "correct": false
+            },
+            {
+              "label": "ن",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "ب",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "ب",
+              "correct": true
+            },
+            {
+              "label": "ي",
+              "correct": false
+            },
+            {
+              "label": "ج",
+              "correct": false
+            },
+            {
+              "label": "خ",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "ل",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "ل",
+              "correct": true
+            },
+            {
+              "label": "ي",
+              "correct": false
+            },
+            {
+              "label": "س",
+              "correct": false
+            },
+            {
+              "label": "ث",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "?",
+          "speak": "ا",
+          "autoSpeak": true,
+          "options": [
+            {
+              "label": "ا",
+              "correct": true
+            },
+            {
+              "label": "ص",
+              "correct": false
+            },
+            {
+              "label": "م",
+              "correct": false
+            },
+            {
+              "label": "ق",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "rounds": 10
+    }
+  },
+  "g04": {
+    "title": {
+      "titleMl": "അക്ഷര നിർമ്മാണം",
+      "titleAr": "تركيب الحروف",
+      "titleEn": "Letter Jigsaw",
+      "desc": "അക്ഷരത്തിന്റെ വിവിധ രൂപങ്ങൾ ജോടി ചേർക്കുക"
+    },
+    "engine": "match",
+    "config": {
+      "titleMl": "അക്ഷര നിർമ്മാണം",
+      "titleAr": "تركيب الحروف",
+      "desc": "അക്ഷരത്തിന്റെ വിവിധ രൂപങ്ങൾ ജോടി ചേർക്കുക",
+      "setSize": 6,
+      "items": [
+        {
+          "left": "ب (തുടക്കം) بـ",
+          "right": "ب"
+        },
+        {
+          "left": "ب (നടുവിൽ) ـبـ",
+          "right": "ب"
+        },
+        {
+          "left": "ع (തുടക്കം) عـ",
+          "right": "ع"
+        },
+        {
+          "left": "ع (അവസാനം) ـع",
+          "right": "ع"
+        },
+        {
+          "left": "م (തുടക്കം) مـ",
+          "right": "م"
+        },
+        {
+          "left": "م (നടുവിൽ) ـمـ",
+          "right": "م"
+        },
+        {
+          "left": "ك (തുടക്കം) كـ",
+          "right": "ك"
+        },
+        {
+          "left": "ه (നടുവിൽ) ـهـ",
+          "right": "ه"
+        }
+      ]
+    }
+  },
+  "g05": {
+    "title": {
+      "titleMl": "അക്ഷര തോട്ടം",
+      "titleAr": "حديقة الحروف",
+      "titleEn": "Letter Garden",
+      "desc": "ചോദിക്കുന്ന അക്ഷരമുള്ള പൂവ് പറിച്ചെടുക്കുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "അക്ഷര തോട്ടം",
+      "titleAr": "حديقة الحروف",
+      "desc": "ചോദിക്കുന്ന അക്ഷരമുള്ള പൂവ് പറിച്ചെടുക്കുക",
+      "promptLabel": "ഈ അക്ഷരമുള്ള പൂവ് ഏത്?",
+      "items": [
+        {
+          "prompt": "ل",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "ل",
+              "correct": true
+            },
+            {
+              "label": "ع",
+              "correct": false
+            },
+            {
+              "label": "ف",
+              "correct": false
+            },
+            {
+              "label": "ح",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "خ",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "خ",
+              "correct": true
+            },
+            {
+              "label": "ع",
+              "correct": false
+            },
+            {
+              "label": "ن",
+              "correct": false
+            },
+            {
+              "label": "ي",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "س",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "س",
+              "correct": true
+            },
+            {
+              "label": "ت",
+              "correct": false
+            },
+            {
+              "label": "ك",
+              "correct": false
+            },
+            {
+              "label": "م",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ه",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "ه",
+              "correct": true
+            },
+            {
+              "label": "ث",
+              "correct": false
+            },
+            {
+              "label": "ح",
+              "correct": false
+            },
+            {
+              "label": "ل",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ك",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "ك",
+              "correct": true
+            },
+            {
+              "label": "ع",
+              "correct": false
+            },
+            {
+              "label": "ص",
+              "correct": false
+            },
+            {
+              "label": "ل",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ي",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "ي",
+              "correct": true
+            },
+            {
+              "label": "ا",
+              "correct": false
+            },
+            {
+              "label": "ك",
+              "correct": false
+            },
+            {
+              "label": "ب",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ع",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "ع",
+              "correct": true
+            },
+            {
+              "label": "س",
+              "correct": false
+            },
+            {
+              "label": "و",
+              "correct": false
+            },
+            {
+              "label": "ه",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ن",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "ن",
+              "correct": true
+            },
+            {
+              "label": "ه",
+              "correct": false
+            },
+            {
+              "label": "ع",
+              "correct": false
+            },
+            {
+              "label": "ح",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ف",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "ف",
+              "correct": true
+            },
+            {
+              "label": "ح",
+              "correct": false
+            },
+            {
+              "label": "م",
+              "correct": false
+            },
+            {
+              "label": "د",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ا",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "ا",
+              "correct": true
+            },
+            {
+              "label": "ب",
+              "correct": false
+            },
+            {
+              "label": "د",
+              "correct": false
+            },
+            {
+              "label": "ن",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "د",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "د",
+              "correct": true
+            },
+            {
+              "label": "ن",
+              "correct": false
+            },
+            {
+              "label": "ر",
+              "correct": false
+            },
+            {
+              "label": "ف",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ث",
+          "emoji": "🌸",
+          "options": [
+            {
+              "label": "ث",
+              "correct": true
+            },
+            {
+              "label": "م",
+              "correct": false
+            },
+            {
+              "label": "ع",
+              "correct": false
+            },
+            {
+              "label": "ه",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "rounds": 10
+    }
+  },
+  "g06": {
+    "title": {
+      "titleMl": "അക്ഷരം എഴുതുക",
+      "titleAr": "اكتب الحرف",
+      "titleEn": "Letter Tracing",
+      "desc": ""
+    },
+    "engine": "custom"
+  },
+  "g07": {
+    "title": {
+      "titleMl": "വാക്കുകൾ നിർമ്മിക്കുക",
+      "titleAr": "تكوين الكلمات",
+      "titleEn": "Word Builder",
+      "desc": "അക്ഷരങ്ങൾ ശരിയായ ക്രമത്തിൽ അടുക്കി വാക്കുണ്ടാക്കൂ"
+    },
+    "engine": "sequence",
+    "config": {
+      "titleMl": "വാക്കുകൾ നിർമ്മിക്കുക",
+      "titleAr": "تكوين الكلمات",
+      "desc": "അക്ഷരങ്ങൾ ശരിയായ ക്രമത്തിൽ അടുക്കി വാക്കുണ്ടാക്കൂ",
+      "items": [
+        {
+          "tiles": [
+            "أ",
+            "ب",
+            "ل"
+          ],
+          "hint": "'അബല' (أبل) എന്ന വാക്ക് ഉണ്ടാക്കൂ"
+        },
+        {
+          "tiles": [
+            "ق",
+            "ل",
+            "م"
+          ],
+          "hint": "'ഖലം' (قلم) - പേന"
+        },
+        {
+          "tiles": [
+            "ك",
+            "ت",
+            "ب"
+          ],
+          "hint": "'കതബ' (كتب) - എഴുതി"
+        },
+        {
+          "tiles": [
+            "ب",
+            "ي",
+            "ت"
+          ],
+          "hint": "'ബൈത്ത്' (بيت) - വീട്"
+        },
+        {
+          "tiles": [
+            "و",
+            "ل",
+            "د"
+          ],
+          "hint": "'വലദ്' (ولد) - ആൺകുട്ടി"
+        },
+        {
+          "tiles": [
+            "ب",
+            "ن",
+            "ت"
+          ],
+          "hint": "'ബിന്ത്' (بنت) - പെൺകുട്ടി"
+        },
+        {
+          "tiles": [
+            "ش",
+            "م",
+            "س"
+          ],
+          "hint": "'ശംസ്' (شمس) - സൂര്യൻ"
+        },
+        {
+          "tiles": [
+            "ب",
+            "ا",
+            "ب"
+          ],
+          "hint": "'ബാബ്' (باب) - വാതിൽ"
+        }
+      ]
+    }
+  },
+  "g08": {
+    "title": {
+      "titleMl": "ഹറകാത്ത് ഗെയിം",
+      "titleAr": "لعبة الحركات",
+      "titleEn": "Harakat Game",
+      "desc": "ഫത്ഹ, കസ്റ, ളമ്മ എന്നിവ തിരിച്ചറിയുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "ഹറകാത്ത് ഗെയിം",
+      "titleAr": "لعبة الحركات",
+      "desc": "ഫത്ഹ, കസ്റ, ളമ്മ എന്നിവ തിരിച്ചറിയുക",
+      "items": [
+        {
+          "prompt": "بَ",
+          "options": [
+            {
+              "label": "ബ (ഫത്ഹ)",
+              "correct": true
+            },
+            {
+              "label": "ബി (കസ്റ)",
+              "correct": false
+            },
+            {
+              "label": "ബു (ളമ്മ)",
+              "correct": false
+            },
+            {
+              "label": "ബ്ന്‍ (സുകൂൻ)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "بِ",
+          "options": [
+            {
+              "label": "ബി (കസ്റ)",
+              "correct": true
+            },
+            {
+              "label": "ബ (ഫത്ഹ)",
+              "correct": false
+            },
+            {
+              "label": "ബു (ളമ്മ)",
+              "correct": false
+            },
+            {
+              "label": "ബ്ന്‍ (സുകൂൻ)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "بُ",
+          "options": [
+            {
+              "label": "ബു (ളമ്മ)",
+              "correct": true
+            },
+            {
+              "label": "ബ (ഫത്ഹ)",
+              "correct": false
+            },
+            {
+              "label": "ബി (കസ്റ)",
+              "correct": false
+            },
+            {
+              "label": "ബ്ന്‍ (സുകൂൻ)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "كَ",
+          "options": [
+            {
+              "label": "ക (ഫത്ഹ)",
+              "correct": true
+            },
+            {
+              "label": "കി (കസ്റ)",
+              "correct": false
+            },
+            {
+              "label": "കു (ളമ്മ)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "كِ",
+          "options": [
+            {
+              "label": "കി (കസ്റ)",
+              "correct": true
+            },
+            {
+              "label": "ക (ഫത്ഹ)",
+              "correct": false
+            },
+            {
+              "label": "കു (ളമ്മ)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "كُ",
+          "options": [
+            {
+              "label": "കു (ളമ്മ)",
+              "correct": true
+            },
+            {
+              "label": "ക (ഫത്ഹ)",
+              "correct": false
+            },
+            {
+              "label": "കി (കസ്റ)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "مَ",
+          "options": [
+            {
+              "label": "മ (ഫത്ഹ)",
+              "correct": true
+            },
+            {
+              "label": "മി (കസ്റ)",
+              "correct": false
+            },
+            {
+              "label": "മു (ളമ്മ)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "مِ",
+          "options": [
+            {
+              "label": "മി (കസ്റ)",
+              "correct": true
+            },
+            {
+              "label": "മ (ഫത്ഹ)",
+              "correct": false
+            },
+            {
+              "label": "മു (ളമ്മ)",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "rounds": 8
+    }
+  },
+  "g09": {
+    "title": {
+      "titleMl": "ചിത്രവും വാക്കും",
+      "titleAr": "الصورة والكلمة",
+      "titleEn": "Picture & Word",
+      "desc": "ചിത്രത്തിന് ശരിയായ അറബി വാക്ക് തിരഞ്ഞെടുക്കുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "ചിത്രവും വാക്കും",
+      "titleAr": "الصورة والكلمة",
+      "desc": "ചിത്രത്തിന് ശരിയായ അറബി വാക്ക് തിരഞ്ഞെടുക്കുക",
+      "items": [
+        {
+          "emoji": "🍎",
+          "prompt": "",
+          "options": [
+            {
+              "label": "تفاحة",
+              "correct": true
+            },
+            {
+              "label": "سيارة",
+              "correct": false
+            },
+            {
+              "label": "سمكة",
+              "correct": false
+            },
+            {
+              "label": "بيت",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🐈",
+          "prompt": "",
+          "options": [
+            {
+              "label": "قطة",
+              "correct": true
+            },
+            {
+              "label": "زهرة",
+              "correct": false
+            },
+            {
+              "label": "طائر",
+              "correct": false
+            },
+            {
+              "label": "تفاحة",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "📖",
+          "prompt": "",
+          "options": [
+            {
+              "label": "كتاب",
+              "correct": true
+            },
+            {
+              "label": "شجرة",
+              "correct": false
+            },
+            {
+              "label": "طائر",
+              "correct": false
+            },
+            {
+              "label": "شمس",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "☀️",
+          "prompt": "",
+          "options": [
+            {
+              "label": "شمس",
+              "correct": true
+            },
+            {
+              "label": "طائر",
+              "correct": false
+            },
+            {
+              "label": "زهرة",
+              "correct": false
+            },
+            {
+              "label": "قمر",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🌙",
+          "prompt": "",
+          "options": [
+            {
+              "label": "قمر",
+              "correct": true
+            },
+            {
+              "label": "شجرة",
+              "correct": false
+            },
+            {
+              "label": "تفاحة",
+              "correct": false
+            },
+            {
+              "label": "سمكة",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🏠",
+          "prompt": "",
+          "options": [
+            {
+              "label": "بيت",
+              "correct": true
+            },
+            {
+              "label": "سيارة",
+              "correct": false
+            },
+            {
+              "label": "ماء",
+              "correct": false
+            },
+            {
+              "label": "طائر",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🚗",
+          "prompt": "",
+          "options": [
+            {
+              "label": "سيارة",
+              "correct": true
+            },
+            {
+              "label": "شمس",
+              "correct": false
+            },
+            {
+              "label": "طائر",
+              "correct": false
+            },
+            {
+              "label": "شجرة",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🌳",
+          "prompt": "",
+          "options": [
+            {
+              "label": "شجرة",
+              "correct": true
+            },
+            {
+              "label": "سمكة",
+              "correct": false
+            },
+            {
+              "label": "بيت",
+              "correct": false
+            },
+            {
+              "label": "سيارة",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🐟",
+          "prompt": "",
+          "options": [
+            {
+              "label": "سمكة",
+              "correct": true
+            },
+            {
+              "label": "بيت",
+              "correct": false
+            },
+            {
+              "label": "تفاحة",
+              "correct": false
+            },
+            {
+              "label": "طائر",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🐦",
+          "prompt": "",
+          "options": [
+            {
+              "label": "طائر",
+              "correct": true
+            },
+            {
+              "label": "سمكة",
+              "correct": false
+            },
+            {
+              "label": "ماء",
+              "correct": false
+            },
+            {
+              "label": "بيت",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "💧",
+          "prompt": "",
+          "options": [
+            {
+              "label": "ماء",
+              "correct": true
+            },
+            {
+              "label": "شجرة",
+              "correct": false
+            },
+            {
+              "label": "طائر",
+              "correct": false
+            },
+            {
+              "label": "تفاحة",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🌸",
+          "prompt": "",
+          "options": [
+            {
+              "label": "زهرة",
+              "correct": true
+            },
+            {
+              "label": "شمس",
+              "correct": false
+            },
+            {
+              "label": "كتاب",
+              "correct": false
+            },
+            {
+              "label": "سمكة",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "g10": {
+    "title": {
+      "titleMl": "വിട്ടുപോയത് പൂരിപ്പിക്കുക",
+      "titleAr": "املأ الفراغ",
+      "titleEn": "Fill in the Blanks",
+      "desc": "വാക്ക് പൂർത്തിയാക്കാൻ ശരിയായ അക്ഷരം തിരഞ്ഞെടുക്കുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "വിട്ടുപോയത് പൂരിപ്പിക്കുക",
+      "titleAr": "املأ الفراغ",
+      "desc": "വാക്ക് പൂർത്തിയാക്കാൻ ശരിയായ അക്ഷരം തിരഞ്ഞെടുക്കുക",
+      "items": [
+        {
+          "prompt": "ق _ ر",
+          "options": [
+            {
+              "label": "م",
+              "correct": true
+            },
+            {
+              "label": "ن",
+              "correct": false
+            },
+            {
+              "label": "ت",
+              "correct": false
+            },
+            {
+              "label": "س",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ك ت _",
+          "options": [
+            {
+              "label": "ب",
+              "correct": true
+            },
+            {
+              "label": "م",
+              "correct": false
+            },
+            {
+              "label": "ن",
+              "correct": false
+            },
+            {
+              "label": "ر",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ب _ ت",
+          "options": [
+            {
+              "label": "ي",
+              "correct": true
+            },
+            {
+              "label": "و",
+              "correct": false
+            },
+            {
+              "label": "ا",
+              "correct": false
+            },
+            {
+              "label": "ه",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "_ لم",
+          "options": [
+            {
+              "label": "ق",
+              "correct": true
+            },
+            {
+              "label": "ك",
+              "correct": false
+            },
+            {
+              "label": "ل",
+              "correct": false
+            },
+            {
+              "label": "ب",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "و _ د",
+          "options": [
+            {
+              "label": "ل",
+              "correct": true
+            },
+            {
+              "label": "ر",
+              "correct": false
+            },
+            {
+              "label": "م",
+              "correct": false
+            },
+            {
+              "label": "ن",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ش م _",
+          "options": [
+            {
+              "label": "س",
+              "correct": true
+            },
+            {
+              "label": "ص",
+              "correct": false
+            },
+            {
+              "label": "ز",
+              "correct": false
+            },
+            {
+              "label": "ذ",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "g11": {
+    "title": {
+      "titleMl": "വാക്ക് ഓട്ടം",
+      "titleAr": "سباق الكلمات",
+      "titleEn": "Word Runner",
+      "desc": ""
+    },
+    "engine": "custom"
+  },
+  "g12": {
+    "title": {
+      "titleMl": "ഹാദാ - ഹാദിഹി",
+      "titleAr": "هذا وهذه",
+      "titleEn": "Haadaa & Haadihi",
+      "desc": "ചിത്രത്തിന് ശരിയായ 'هذا / هذه' തിരഞ്ഞെടുക്കുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "ഹാദാ - ഹാദിഹി",
+      "titleAr": "هذا وهذه",
+      "desc": "ചിത്രത്തിന് ശരിയായ 'هذا / هذه' തിരഞ്ഞെടുക്കുക",
+      "items": [
+        {
+          "emoji": "📕",
+          "prompt": "كتاب",
+          "options": [
+            {
+              "label": "هذا",
+              "correct": true
+            },
+            {
+              "label": "هذه",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🪟",
+          "prompt": "نافذة",
+          "options": [
+            {
+              "label": "هذه",
+              "correct": true
+            },
+            {
+              "label": "هذا",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🖊️",
+          "prompt": "قلم",
+          "options": [
+            {
+              "label": "هذا",
+              "correct": true
+            },
+            {
+              "label": "هذه",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🌸",
+          "prompt": "زهرة",
+          "options": [
+            {
+              "label": "هذه",
+              "correct": true
+            },
+            {
+              "label": "هذا",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🚪",
+          "prompt": "باب",
+          "options": [
+            {
+              "label": "هذا",
+              "correct": true
+            },
+            {
+              "label": "هذه",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🪑",
+          "prompt": "طاولة",
+          "options": [
+            {
+              "label": "هذه",
+              "correct": true
+            },
+            {
+              "label": "هذا",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "👦",
+          "prompt": "ولد",
+          "options": [
+            {
+              "label": "هذا",
+              "correct": true
+            },
+            {
+              "label": "هذه",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "👧",
+          "prompt": "بنت",
+          "options": [
+            {
+              "label": "هذه",
+              "correct": true
+            },
+            {
+              "label": "هذا",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "g13": {
+    "title": {
+      "titleMl": "അൻ്റ - അൻ്തി",
+      "titleAr": "أنت وأنتِ",
+      "titleEn": "Anta & Anti",
+      "desc": "ശരിയായ സർവ്വനാമവുമായി വാക്കുകൾ ജോടി ചേർക്കുക"
+    },
+    "engine": "match",
+    "config": {
+      "titleMl": "അൻ്റ - അൻ്തി",
+      "titleAr": "أنت وأنتِ",
+      "desc": "ശരിയായ സർവ്വനാമവുമായി വാക്കുകൾ ജോടി ചേർക്കുക",
+      "setSize": 6,
+      "items": [
+        {
+          "left": "أنتَ (ആൺകുട്ടിയോട്)",
+          "right": "طالب"
+        },
+        {
+          "left": "أنتِ (പെൺകുട്ടിയോട്)",
+          "right": "طالبة"
+        },
+        {
+          "left": "هو",
+          "right": "ولد"
+        },
+        {
+          "left": "هي",
+          "right": "بنت"
+        },
+        {
+          "left": "أنتَ",
+          "right": "مجتهد"
+        },
+        {
+          "left": "أنتِ",
+          "right": "مجتهدة"
+        }
+      ]
+    }
+  },
+  "g14": {
+    "title": {
+      "titleMl": "ഇത് എൻ്റെ വീടാണ്",
+      "titleAr": "هذا بيتي",
+      "titleEn": "This is My...",
+      "desc": "ചിത്രത്തിന് ശരിയായ വാചകം തിരഞ്ഞെടുക്കുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "ഇത് എൻ്റെ വീടാണ്",
+      "titleAr": "هذا بيتي",
+      "desc": "ചിത്രത്തിന് ശരിയായ വാചകം തിരഞ്ഞെടുക്കുക",
+      "items": [
+        {
+          "emoji": "🏠",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "هذا بيت",
+              "correct": true
+            },
+            {
+              "label": "هذه مدرسة",
+              "correct": false
+            },
+            {
+              "label": "هذا قلم",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🏫",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "هذه مدرسة",
+              "correct": true
+            },
+            {
+              "label": "هذا بيت",
+              "correct": false
+            },
+            {
+              "label": "هذا كتاب",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "📖",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "هذا كتاب",
+              "correct": true
+            },
+            {
+              "label": "هذه شجرة",
+              "correct": false
+            },
+            {
+              "label": "هذا قلم",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🖊️",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "هذا قلم",
+              "correct": true
+            },
+            {
+              "label": "هذه سيارة",
+              "correct": false
+            },
+            {
+              "label": "هذا بيت",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "📗",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "هذا القرآن",
+              "correct": true
+            },
+            {
+              "label": "هذه نافذة",
+              "correct": false
+            },
+            {
+              "label": "هذا باب",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "g15": {
+    "title": {
+      "titleMl": "സർവ്വനാമ ഗെയിം",
+      "titleAr": "لعبة الضمائر",
+      "titleEn": "Pronoun Puzzle",
+      "desc": "സർവ്വനാമങ്ങൾ ശരിയായ ചിത്രവുമായി ബന്ധിപ്പിക്കുക"
+    },
+    "engine": "match",
+    "config": {
+      "titleMl": "സർവ്വനാമ ഗെയിം",
+      "titleAr": "لعبة الضمائر",
+      "desc": "സർവ്വനാമങ്ങൾ ശരിയായ ചിത്രവുമായി ബന്ധിപ്പിക്കുക",
+      "setSize": 6,
+      "items": [
+        {
+          "left": "هو",
+          "leftEmoji": "👦",
+          "right": "ولد"
+        },
+        {
+          "left": "هي",
+          "leftEmoji": "👧",
+          "right": "بنت"
+        },
+        {
+          "left": "أنتَ",
+          "leftEmoji": "🙋‍♂️",
+          "right": "طالب"
+        },
+        {
+          "left": "أنتِ",
+          "leftEmoji": "🙋‍♀️",
+          "right": "طالبة"
+        },
+        {
+          "left": "أنا",
+          "leftEmoji": "🧒",
+          "right": "أنا مجتهد"
+        },
+        {
+          "left": "نحن",
+          "leftEmoji": "👨‍👩‍👧‍👦",
+          "right": "نحن طلاب"
+        }
+      ]
+    }
+  },
+  "g16": {
+    "title": {
+      "titleMl": "വാചകം ഉണ്ടാക്കുക",
+      "titleAr": "كون جملة",
+      "titleEn": "Sentence Maker",
+      "desc": "വാക്കുകൾ ശരിയായ ക്രമത്തിൽ വെച്ച് വാചകം ഉണ്ടാക്കൂ"
+    },
+    "engine": "sequence",
+    "config": {
+      "titleMl": "വാചകം ഉണ്ടാക്കുക",
+      "titleAr": "كون جملة",
+      "desc": "വാക്കുകൾ ശരിയായ ക്രമത്തിൽ വെച്ച് വാചകം ഉണ്ടാക്കൂ",
+      "items": [
+        {
+          "tiles": [
+            "هذا",
+            "الولد",
+            "ذكي"
+          ],
+          "hint": "ശരിയായ ക്രമത്തിൽ വാചകം ഉണ്ടാക്കൂ"
+        },
+        {
+          "tiles": [
+            "هذه",
+            "البنت",
+            "مجتهدة"
+          ],
+          "hint": "ശരിയായ ക്രമത്തിൽ വാചകം ഉണ്ടാക്കൂ"
+        },
+        {
+          "tiles": [
+            "أنا",
+            "طالب",
+            "مسلم"
+          ],
+          "hint": "ശരിയായ ക്രമത്തിൽ വാചകം ഉണ്ടാക്കൂ"
+        },
+        {
+          "tiles": [
+            "الكتاب",
+            "على",
+            "الطاولة"
+          ],
+          "hint": "ശരിയായ ക്രമത്തിൽ വാചകം ഉണ്ടാക്കൂ"
+        },
+        {
+          "tiles": [
+            "أنتِ",
+            "طالبة",
+            "نشيطة"
+          ],
+          "hint": "ശരിയായ ക്രമത്തിൽ വാചകം ഉണ്ടാക്കൂ"
+        }
+      ]
+    }
+  },
+  "g17": {
+    "title": {
+      "titleMl": "കുടുംബം",
+      "titleAr": "شجرة العائلة",
+      "titleEn": "Family Tree",
+      "desc": "കുടുംബാംഗങ്ങളുടെ അറബി പേരുകൾ പഠിക്കുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "കുടുംബം",
+      "titleAr": "شجرة العائلة",
+      "desc": "കുടുംബാംഗങ്ങളുടെ അറബി പേരുകൾ പഠിക്കുക",
+      "items": [
+        {
+          "emoji": "👨",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أب",
+              "correct": true
+            },
+            {
+              "label": "أم",
+              "correct": false
+            },
+            {
+              "label": "أخ",
+              "correct": false
+            },
+            {
+              "label": "أخت",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "👩",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أم",
+              "correct": true
+            },
+            {
+              "label": "أب",
+              "correct": false
+            },
+            {
+              "label": "أخ",
+              "correct": false
+            },
+            {
+              "label": "أخت",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "👦",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أخ",
+              "correct": true
+            },
+            {
+              "label": "أب",
+              "correct": false
+            },
+            {
+              "label": "أم",
+              "correct": false
+            },
+            {
+              "label": "أخت",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "👧",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أخت",
+              "correct": true
+            },
+            {
+              "label": "أب",
+              "correct": false
+            },
+            {
+              "label": "أم",
+              "correct": false
+            },
+            {
+              "label": "أخ",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "👴",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "جد",
+              "correct": true
+            },
+            {
+              "label": "عم",
+              "correct": false
+            },
+            {
+              "label": "أب",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "👵",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "جدة",
+              "correct": true
+            },
+            {
+              "label": "أم",
+              "correct": false
+            },
+            {
+              "label": "خالة",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "g18": {
+    "title": {
+      "titleMl": "എൻ്റെ മനോഹരമായ നിറങ്ങൾ",
+      "titleAr": "ألواني الجميلة",
+      "titleEn": "Colors Game",
+      "desc": "നിറങ്ങളുടെ അറബി പേരുകൾ പഠിക്കുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "എൻ്റെ മനോഹരമായ നിറങ്ങൾ",
+      "titleAr": "ألواني الجميلة",
+      "desc": "നിറങ്ങളുടെ അറബി പേരുകൾ പഠിക്കുക",
+      "items": [
+        {
+          "emoji": "🔴",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أحمر",
+              "correct": true
+            },
+            {
+              "label": "أزرق",
+              "correct": false
+            },
+            {
+              "label": "أصفر",
+              "correct": false
+            },
+            {
+              "label": "أخضر",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🔵",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أزرق",
+              "correct": true
+            },
+            {
+              "label": "أحمر",
+              "correct": false
+            },
+            {
+              "label": "أصفر",
+              "correct": false
+            },
+            {
+              "label": "أبيض",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🟡",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أصفر",
+              "correct": true
+            },
+            {
+              "label": "أحمر",
+              "correct": false
+            },
+            {
+              "label": "أزرق",
+              "correct": false
+            },
+            {
+              "label": "أسود",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🟢",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أخضر",
+              "correct": true
+            },
+            {
+              "label": "أحمر",
+              "correct": false
+            },
+            {
+              "label": "أزرق",
+              "correct": false
+            },
+            {
+              "label": "بنفسجي",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "⚪",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أبيض",
+              "correct": true
+            },
+            {
+              "label": "أسود",
+              "correct": false
+            },
+            {
+              "label": "أحمر",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "⚫",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أسود",
+              "correct": true
+            },
+            {
+              "label": "أبيض",
+              "correct": false
+            },
+            {
+              "label": "أخضر",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🟣",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "بنفسجي",
+              "correct": true
+            },
+            {
+              "label": "أزرق",
+              "correct": false
+            },
+            {
+              "label": "أحمر",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "g19": {
+    "title": {
+      "titleMl": "പഴങ്ങളും പച്ചക്കറികളും",
+      "titleAr": "الفواكه والخضروات",
+      "titleEn": "Fruits & Veggies",
+      "desc": "ശരിയായ കൊട്ടയിലേക്ക് ഇടൂ"
+    },
+    "engine": "sort",
+    "config": {
+      "titleMl": "പഴങ്ങളും പച്ചക്കറികളും",
+      "titleAr": "الفواكه والخضروات",
+      "desc": "ശരിയായ കൊട്ടയിലേക്ക് ഇടൂ",
+      "buckets": [
+        {
+          "id": "fruit",
+          "label": "الفواكه (പഴങ്ങൾ)",
+          "emoji": "🧺"
+        },
+        {
+          "id": "veg",
+          "label": "الخضروات (പച്ചക്കറികൾ)",
+          "emoji": "🧺"
+        }
+      ],
+      "items": [
+        {
+          "label": "تفاحة",
+          "emoji": "🍎",
+          "bucket": "fruit"
+        },
+        {
+          "label": "موز",
+          "emoji": "🍌",
+          "bucket": "fruit"
+        },
+        {
+          "label": "عنب",
+          "emoji": "🍇",
+          "bucket": "fruit"
+        },
+        {
+          "label": "برتقال",
+          "emoji": "🍊",
+          "bucket": "fruit"
+        },
+        {
+          "label": "بطيخ",
+          "emoji": "🍉",
+          "bucket": "fruit"
+        },
+        {
+          "label": "جزر",
+          "emoji": "🥕",
+          "bucket": "veg"
+        },
+        {
+          "label": "طماطم",
+          "emoji": "🍅",
+          "bucket": "veg"
+        },
+        {
+          "label": "خيار",
+          "emoji": "🥒",
+          "bucket": "veg"
+        },
+        {
+          "label": "بطاطس",
+          "emoji": "🥔",
+          "bucket": "veg"
+        },
+        {
+          "label": "باذنجان",
+          "emoji": "🍆",
+          "bucket": "veg"
+        }
+      ]
+    }
+  },
+  "g20": {
+    "title": {
+      "titleMl": "മൃഗങ്ങളുടെ ശബ്ദം",
+      "titleAr": "أصوات الحيوانات",
+      "titleEn": "Animals Quiz",
+      "desc": "മൃഗങ്ങളുടെ അറബി പേരുകൾ ജോടി ചേർക്കുക"
+    },
+    "engine": "match",
+    "config": {
+      "titleMl": "മൃഗങ്ങൾ",
+      "titleAr": "أصوات الحيوانات",
+      "desc": "മൃഗങ്ങളുടെ അറബി പേരുകൾ ജോടി ചേർക്കുക",
+      "setSize": 6,
+      "items": [
+        {
+          "left": "أسد",
+          "leftEmoji": "🦁",
+          "right": "സിംഹം"
+        },
+        {
+          "left": "قطة",
+          "leftEmoji": "🐈",
+          "right": "പൂച്ച"
+        },
+        {
+          "left": "غنم",
+          "leftEmoji": "🐑",
+          "right": "ആട്"
+        },
+        {
+          "left": "كلب",
+          "leftEmoji": "🐕",
+          "right": "നായ"
+        },
+        {
+          "left": "فيل",
+          "leftEmoji": "🐘",
+          "right": "ആന"
+        },
+        {
+          "left": "حصان",
+          "leftEmoji": "🐎",
+          "right": "കുതിര"
+        },
+        {
+          "left": "دجاجة",
+          "leftEmoji": "🐔",
+          "right": "കോഴി"
+        },
+        {
+          "left": "سمكة",
+          "leftEmoji": "🐟",
+          "right": "മീൻ"
+        }
+      ]
+    }
+  },
+  "g21": {
+    "title": {
+      "titleMl": "ശരീരഭാഗങ്ങൾ",
+      "titleAr": "أعضاء جسمي",
+      "titleEn": "Body Parts",
+      "desc": "ശരീരഭാഗങ്ങളുടെ അറബി പേരുകൾ പഠിക്കുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "ശരീരഭാഗങ്ങൾ",
+      "titleAr": "أعضاء جسمي",
+      "desc": "ശരീരഭാഗങ്ങളുടെ അറബി പേരുകൾ പഠിക്കുക",
+      "items": [
+        {
+          "emoji": "👁️",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "عين",
+              "correct": true
+            },
+            {
+              "label": "أنف",
+              "correct": false
+            },
+            {
+              "label": "يد",
+              "correct": false
+            },
+            {
+              "label": "رجل",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "👃",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أنف",
+              "correct": true
+            },
+            {
+              "label": "عين",
+              "correct": false
+            },
+            {
+              "label": "فم",
+              "correct": false
+            },
+            {
+              "label": "أذن",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "✋",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "يد",
+              "correct": true
+            },
+            {
+              "label": "رجل",
+              "correct": false
+            },
+            {
+              "label": "رأس",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🦶",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "رجل",
+              "correct": true
+            },
+            {
+              "label": "يد",
+              "correct": false
+            },
+            {
+              "label": "أذن",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "👂",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "أذن",
+              "correct": true
+            },
+            {
+              "label": "فم",
+              "correct": false
+            },
+            {
+              "label": "عين",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "👄",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "فم",
+              "correct": true
+            },
+            {
+              "label": "أذن",
+              "correct": false
+            },
+            {
+              "label": "أنف",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🗣️",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "رأس",
+              "correct": true
+            },
+            {
+              "label": "يد",
+              "correct": false
+            },
+            {
+              "label": "رجل",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "g22": {
+    "title": {
+      "titleMl": "ഏകവചനവും ബഹുവചനവും",
+      "titleAr": "المفرد والجمع",
+      "titleEn": "Singular & Plural",
+      "desc": "ഏകവചനവും ബഹുവചനവും ജോടി ചേർക്കുക"
+    },
+    "engine": "match",
+    "config": {
+      "titleMl": "ഏകവചനവും ബഹുവചനവും",
+      "titleAr": "المفرد والجمع",
+      "desc": "ഏകവചനവും ബഹുവചനവും ജോടി ചേർക്കുക",
+      "setSize": 6,
+      "items": [
+        {
+          "left": "قلم (ഏകവചനം)",
+          "right": "أقلام"
+        },
+        {
+          "left": "كتاب (ഏകവചനം)",
+          "right": "كتب"
+        },
+        {
+          "left": "ولد (ഏകവചനം)",
+          "right": "أولاد"
+        },
+        {
+          "left": "بنت (ഏകവചനം)",
+          "right": "بنات"
+        },
+        {
+          "left": "بيت (ഏകവചനം)",
+          "right": "بيوت"
+        },
+        {
+          "left": "باب (ഏകവചനം)",
+          "right": "أبواب"
+        }
+      ]
+    }
+  },
+  "g23": {
+    "title": {
+      "titleMl": "വിപരീത പദങ്ങൾ",
+      "titleAr": "الكلمات المتضادة",
+      "titleEn": "Opposites",
+      "desc": "വിപരീത പദങ്ങൾ ജോടി ചേർക്കുക"
+    },
+    "engine": "match",
+    "config": {
+      "titleMl": "വിപരീത പദങ്ങൾ",
+      "titleAr": "الكلمات المتضادة",
+      "desc": "വിപരീത പദങ്ങൾ ജോടി ചേർക്കുക",
+      "setSize": 6,
+      "items": [
+        {
+          "left": "كبير (വലുത്)",
+          "right": "صغير"
+        },
+        {
+          "left": "طويل (നീളമുള്ളത്)",
+          "right": "قصير"
+        },
+        {
+          "left": "جديد (പുതിയത്)",
+          "right": "قديم"
+        },
+        {
+          "left": "ساخن (ചൂട്)",
+          "right": "بارد"
+        },
+        {
+          "left": "سريع (വേഗം)",
+          "right": "بطيء"
+        },
+        {
+          "left": "نظيف (വൃത്തി)",
+          "right": "وسخ"
+        }
+      ]
+    }
+  },
+  "g24": {
+    "title": {
+      "titleMl": "അറബി അക്കങ്ങൾ",
+      "titleAr": "الأرقام العربية",
+      "titleEn": "Numbers 1-10",
+      "desc": "അക്കത്തിന് തുല്യമായ എണ്ണം കണ്ടെത്തുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "അറബി അക്കങ്ങൾ",
+      "titleAr": "الأرقام العربية",
+      "desc": "അക്കത്തിന് തുല്യമായ എണ്ണം കണ്ടെത്തുക",
+      "items": [
+        {
+          "prompt": "١  (واحد)",
+          "options": [
+            {
+              "label": "🔵",
+              "correct": true
+            },
+            {
+              "label": "🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "٢  (اثنان)",
+          "options": [
+            {
+              "label": "🔵🔵",
+              "correct": true
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "٣  (ثلاثة)",
+          "options": [
+            {
+              "label": "🔵🔵🔵",
+              "correct": true
+            },
+            {
+              "label": "🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "٤  (أربعة)",
+          "options": [
+            {
+              "label": "🔵🔵🔵🔵",
+              "correct": true
+            },
+            {
+              "label": "🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "٥  (خمسة)",
+          "options": [
+            {
+              "label": "🔵🔵🔵🔵🔵",
+              "correct": true
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "٦  (ستة)",
+          "options": [
+            {
+              "label": "🔵🔵🔵🔵🔵🔵",
+              "correct": true
+            },
+            {
+              "label": "🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "٧  (سبعة)",
+          "options": [
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵",
+              "correct": true
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "٨  (ثمانية)",
+          "options": [
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": true
+            },
+            {
+              "label": "🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "٩  (تسعة)",
+          "options": [
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": true
+            },
+            {
+              "label": "🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "١٠  (عشرة)",
+          "options": [
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": true
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            },
+            {
+              "label": "🔵🔵🔵🔵🔵🔵",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "g25": {
+    "title": {
+      "titleMl": "എൻ്റെ ദിനചര്യ",
+      "titleAr": "يومياتي",
+      "titleEn": "Daily Routine",
+      "desc": "ദിനചര്യ ശരിയായ ക്രമത്തിൽ അടുക്കുക"
+    },
+    "engine": "sequence",
+    "config": {
+      "titleMl": "എൻ്റെ ദിനചര്യ",
+      "titleAr": "يومياتي",
+      "desc": "ദിനചര്യ ശരിയായ ക്രമത്തിൽ അടുക്കുക",
+      "items": [
+        {
+          "tiles": [
+            "الاستيقاظ 🛌",
+            "الوضوء 🚿",
+            "الصلاة 🕌",
+            "الإفطار 🍳",
+            "المدرسة 🏫"
+          ],
+          "hint": "ദിനചര്യ ശരിയായ ക്രമത്തിൽ അടുക്കുക"
+        }
+      ]
+    }
+  },
+  "g26": {
+    "title": {
+      "titleMl": "വായിച്ച് മനസ്സിലാക്കുക",
+      "titleAr": "اقرأ وافهم",
+      "titleEn": "Reading Comprehension",
+      "desc": "വാചകം വായിച്ച് ശരിയായ ചിത്രം കണ്ടെത്തുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "വായിച്ച് മനസ്സിലാക്കുക",
+      "titleAr": "اقرأ وافهم",
+      "desc": "വാചകം വായിച്ച് ശരിയായ ചിത്രം കണ്ടെത്തുക",
+      "items": [
+        {
+          "prompt": "الولد في الحديقة",
+          "options": [
+            {
+              "label": "🧒🌳 ഉദ്യാനത്തിൽ ആൺകുട്ടി",
+              "correct": true
+            },
+            {
+              "label": "🧒🏠 വീട്ടിൽ ആൺകുട്ടി",
+              "correct": false
+            },
+            {
+              "label": "👧🌳 ഉദ്യാനത്തിൽ പെൺകുട്ടി",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "القطة على السرير",
+          "options": [
+            {
+              "label": "🐈🛏️ കട്ടിലിൽ പൂച്ച",
+              "correct": true
+            },
+            {
+              "label": "🐕🛏️ കട്ടിലിൽ നായ",
+              "correct": false
+            },
+            {
+              "label": "🐈🪑 കസേരയിൽ പൂച്ച",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "الكتاب على الطاولة",
+          "options": [
+            {
+              "label": "📖🪑 മേശപ്പുറത്ത് പുസ്തകം",
+              "correct": true
+            },
+            {
+              "label": "📖🎒 ബാഗിൽ പുസ്തകം",
+              "correct": false
+            },
+            {
+              "label": "✏️🪑 മേശപ്പുറത്ത് പേന",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "البنت تقرأ الكتاب",
+          "options": [
+            {
+              "label": "👧📖 പെൺകുട്ടി വായിക്കുന്നു",
+              "correct": true
+            },
+            {
+              "label": "👦📖 ആൺകുട്ടി വായിക്കുന്നു",
+              "correct": false
+            },
+            {
+              "label": "👧✏️ പെൺകുട്ടി എഴുതുന്നു",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "g27": {
+    "title": {
+      "titleMl": "ഭൂതകാലവും വർത്തമാനകാലവും",
+      "titleAr": "الفعل الماضي والمضارع",
+      "titleEn": "Verbs Quiz",
+      "desc": "ക്രിയകൾ ശരിയായ കാലത്തിലേക്ക് തരംതിരിക്കുക"
+    },
+    "engine": "sort",
+    "config": {
+      "titleMl": "ഭൂതകാലവും വർത്തമാനകാലവും",
+      "titleAr": "الفعل الماضي والمضارع",
+      "desc": "ക്രിയകൾ ശരിയായ കാലത്തിലേക്ക് തരംതിരിക്കുക",
+      "buckets": [
+        {
+          "id": "past",
+          "label": "الماضي (ഭൂതകാലം)",
+          "emoji": "⏮️"
+        },
+        {
+          "id": "present",
+          "label": "المضارع (വർത്തമാനകാലം)",
+          "emoji": "▶️"
+        }
+      ],
+      "items": [
+        {
+          "label": "كَتَبَ (എഴുതി)",
+          "bucket": "past"
+        },
+        {
+          "label": "يَكْتُبُ (എഴുതുന്നു)",
+          "bucket": "present"
+        },
+        {
+          "label": "ذَهَبَ (പോയി)",
+          "bucket": "past"
+        },
+        {
+          "label": "يَذْهَبُ (പോകുന്നു)",
+          "bucket": "present"
+        },
+        {
+          "label": "أَكَلَ (കഴിച്ചു)",
+          "bucket": "past"
+        },
+        {
+          "label": "يَأْكُلُ (കഴിക്കുന്നു)",
+          "bucket": "present"
+        },
+        {
+          "label": "قَرَأَ (വായിച്ചു)",
+          "bucket": "past"
+        },
+        {
+          "label": "يَقْرَأُ (വായിക്കുന്നു)",
+          "bucket": "present"
+        }
+      ]
+    }
+  },
+  "g28": {
+    "title": {
+      "titleMl": "ഫി, അലാ, മിൻ",
+      "titleAr": "حروف الجر",
+      "titleEn": "Prepositions",
+      "desc": "ചിത്രത്തിന് ശരിയായ സ്ഥാന വാചകം തിരഞ്ഞെടുക്കുക"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "ഫി, അലാ, മിൻ",
+      "titleAr": "حروف الجر",
+      "desc": "ചിത്രത്തിന് ശരിയായ സ്ഥാന വാചകം തിരഞ്ഞെടുക്കുക",
+      "items": [
+        {
+          "emoji": "⚽📦",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "الكرة في الصندوق",
+              "correct": true
+            },
+            {
+              "label": "الكرة على الصندوق",
+              "correct": false
+            },
+            {
+              "label": "الكرة تحت الصندوق",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "⚽🪑",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "الكرة على المائدة",
+              "correct": true
+            },
+            {
+              "label": "الكرة في المائدة",
+              "correct": false
+            },
+            {
+              "label": "الكرة تحت المائدة",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "🐈🛏️",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "القطة تحت السرير",
+              "correct": true
+            },
+            {
+              "label": "القطة على السرير",
+              "correct": false
+            },
+            {
+              "label": "القطة في السرير",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "emoji": "📖🎒",
+          "prompt": "?",
+          "options": [
+            {
+              "label": "الكتاب في الحقيبة",
+              "correct": true
+            },
+            {
+              "label": "الكتاب على الحقيبة",
+              "correct": false
+            },
+            {
+              "label": "الكتاب تحت الحقيبة",
+              "correct": false
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "g29": {
+    "title": {
+      "titleMl": "അറബിക് ക്വിസ്",
+      "titleAr": "مسابقة المعلومات",
+      "titleEn": "Quiz Master",
+      "desc": "10 ചോദ്യങ്ങളുള്ള അറബിക് ട്രിവിയ ക്വിസ്"
+    },
+    "engine": "quiz",
+    "config": {
+      "titleMl": "അറബിക് ക്വിസ്",
+      "titleAr": "مسابقة المعلومات",
+      "desc": "10 ചോദ്യങ്ങളുള്ള അറബിക് ട്രിവിയ ക്വിസ്",
+      "items": [
+        {
+          "prompt": "كم عدد حروف اللغة العربية؟",
+          "options": [
+            {
+              "label": "28",
+              "correct": true
+            },
+            {
+              "label": "26",
+              "correct": false
+            },
+            {
+              "label": "30",
+              "correct": false
+            },
+            {
+              "label": "24",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ما معنى 'سلام'؟",
+          "options": [
+            {
+              "label": "സമാധാനം",
+              "correct": true
+            },
+            {
+              "label": "സ്നേഹം",
+              "correct": false
+            },
+            {
+              "label": "ജ്ഞാനം",
+              "correct": false
+            },
+            {
+              "label": "ശക്തി",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "'شمس' എന്നാൽ?",
+          "options": [
+            {
+              "label": "സൂര്യൻ",
+              "correct": true
+            },
+            {
+              "label": "ചന്ദ്രൻ",
+              "correct": false
+            },
+            {
+              "label": "നക്ഷത്രം",
+              "correct": false
+            },
+            {
+              "label": "ആകാശം",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "'ماء' എന്നാൽ?",
+          "options": [
+            {
+              "label": "വെള്ളം",
+              "correct": true
+            },
+            {
+              "label": "തീ",
+              "correct": false
+            },
+            {
+              "label": "മണ്ണ്",
+              "correct": false
+            },
+            {
+              "label": "കാറ്റ്",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "ആദ്യത്തെ അറബി അക്ഷരം ഏത്?",
+          "options": [
+            {
+              "label": "ا (അലിഫ്)",
+              "correct": true
+            },
+            {
+              "label": "ب (ബാ)",
+              "correct": false
+            },
+            {
+              "label": "ي (യാ)",
+              "correct": false
+            },
+            {
+              "label": "ن (നൂൻ)",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "'كتاب' എന്നാൽ?",
+          "options": [
+            {
+              "label": "പുസ്തകം",
+              "correct": true
+            },
+            {
+              "label": "പേന",
+              "correct": false
+            },
+            {
+              "label": "മേശ",
+              "correct": false
+            },
+            {
+              "label": "ബാഗ്",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "'مدرسة' എന്നാൽ?",
+          "options": [
+            {
+              "label": "സ്കൂൾ",
+              "correct": true
+            },
+            {
+              "label": "വീട്",
+              "correct": false
+            },
+            {
+              "label": "പള്ളി",
+              "correct": false
+            },
+            {
+              "label": "കട",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "'أخ' എന്നാൽ?",
+          "options": [
+            {
+              "label": "സഹോദരൻ",
+              "correct": true
+            },
+            {
+              "label": "സഹോദരി",
+              "correct": false
+            },
+            {
+              "label": "സുഹൃത്ത്",
+              "correct": false
+            },
+            {
+              "label": "അയൽക്കാരൻ",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "'جميل' എന്നാൽ?",
+          "options": [
+            {
+              "label": "സുന്ദരം",
+              "correct": true
+            },
+            {
+              "label": "വലുത്",
+              "correct": false
+            },
+            {
+              "label": "ചെറുത്",
+              "correct": false
+            },
+            {
+              "label": "പുതിയത്",
+              "correct": false
+            }
+          ]
+        },
+        {
+          "prompt": "'ثلاثة' എത്ര?",
+          "options": [
+            {
+              "label": "3",
+              "correct": true
+            },
+            {
+              "label": "5",
+              "correct": false
+            },
+            {
+              "label": "7",
+              "correct": false
+            },
+            {
+              "label": "2",
+              "correct": false
+            }
+          ]
+        }
+      ],
+      "rounds": 10
+    }
+  },
+  "g30": {
+    "title": {
+      "titleMl": "ക്രോസ്‌വേഡ്",
+      "titleAr": "الكلمات المتقاطعة",
+      "titleEn": "Arabic Crossword",
+      "desc": ""
+    },
+    "engine": "custom"
+  },
+  "g31": {
+    "title": {
+      "titleMl": "അഭിമുഖ സംഭാഷണം",
+      "titleAr": "الحوار اليومي",
+      "titleEn": "Dialogue Builder",
+      "desc": "സംഭാഷണം ശരിയായ ക്രമത്തിൽ അടുക്കുക"
+    },
+    "engine": "sequence",
+    "config": {
+      "titleMl": "അഭിമുഖ സംഭാഷണം",
+      "titleAr": "الحوار اليومي",
+      "desc": "സംഭാഷണം ശരിയായ ക്രമത്തിൽ അടുക്കുക",
+      "items": [
+        {
+          "tiles": [
+            "السلام عليكم",
+            "وعليكم السلام",
+            "كيف حالك؟",
+            "بخير، الحمد لله"
+          ],
+          "hint": "സംഭാഷണം ശരിയായ ക്രമത്തിൽ അടുക്കുക"
+        }
+      ]
+    }
+  }
+};
+</script>
+<script>
+
+function shuffle(arr){
+  const a=arr.slice();
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+function hasArabic(s){ return /[\u0600-\u06FF]/.test(String(s||'')); }
+function arCls(s){ return hasArabic(s) ? ' arabic' : ''; }
+function speakArabic(text){
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text);
+    u.lang='ar-SA'; u.rate=0.85; u.pitch=1.05;
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+function makeSkyFX(){
+  const fx=document.createElement('div'); fx.className='sky-fx';
+  fx.innerHTML='<div class="sun-glow"></div>';
+  for(let i=0;i<3;i++){
+    const c=document.createElement('div'); c.className='cloud';
+    const w=120+Math.random()*140, h=w*0.45;
+    c.style.width=w+'px'; c.style.height=h+'px';
+    c.style.top=(5+Math.random()*40)+'%';
+    c.style.animationDuration=(30+Math.random()*30)+'s';
+    c.style.animationDelay=(-Math.random()*30)+'s';
+    fx.appendChild(c);
+  }
+  for(let i=0;i<24;i++){
+    const s=document.createElement('div'); s.className='sparkle';
+    s.style.left=Math.random()*100+'%'; s.style.top=Math.random()*100+'%';
+    s.style.animationDelay=(Math.random()*3)+'s';
+    fx.appendChild(s);
+  }
+  document.body.prepend(fx);
+}
+function confettiBurst(n){
+  n=n||80;
+  const colors=['#ff6b6b','#ffd93d','#2ee6a6','#38bdf8','#a78bfa'];
+  for(let i=0;i<n;i++){
+    const p=document.createElement('div'); p.className='confetti-piece';
+    p.style.left=Math.random()*100+'vw';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDuration=(2+Math.random()*1.8)+'s';
+    p.style.opacity=String(0.7+Math.random()*0.3);
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),4000);
+  }
+}
+
+const KATF = {
+  score:0, round:0, totalRounds:0,
+  buildShell(){
+    makeSkyFX();
+    const wrap=document.createElement('div'); wrap.className='topbar-wrap';
+    wrap.innerHTML=`
+      <div class="control-panel">
+        <div class="brand-line-row"><span class="brand-line">CREATED BY KATF STATE IT WING</span></div>
+        <div class="controls-row">
+          <button class="nav-btn" id="home-btn">🏠 HOME</button>
+          <div class="score-box">
+            <div class="pill">⭐ SCORE <span class="val" id="score-val">0</span></div>
+            <div class="pill">🔄 <button id="reset-btn" class="nav-btn" style="padding:4px 12px;font-size:13px;">RESET</button></div>
+          </div>
+          <button class="nav-btn" id="back-btn">⬅ BACK</button>
+        </div>
+      </div>
+    `;
+    document.body.prepend(wrap);
+    document.getElementById('home-btn').onclick=()=>showHome();
+    document.getElementById('back-btn').onclick=()=>showHome();
+    document.getElementById('reset-btn').onclick=()=>{ if(CURRENT) CURRENT.resetGame(); };
+  },
+  setGameHeader(title){
+    document.getElementById('gh-arabic').textContent=title.titleAr;
+    document.getElementById('gh-title').textContent=title.titleMl;
+    document.getElementById('gh-english').textContent=title.titleEn;
+    document.getElementById('gh-desc').textContent=title.desc;
+    document.getElementById('progress-bar').style.width='0%';
+    document.getElementById('stage').innerHTML='';
+    document.getElementById('score-val').textContent='0';
+  },
+  loadProgress(){ document.getElementById('score-val').textContent=this.score; },
+  resetGame(){ this.score=0; this.round=0; document.getElementById('score-val').textContent=0; this.start(); },
+  addScore(n){
+    this.score+=n;
+    const el=document.getElementById('score-val');
+    el.textContent=this.score;
+    el.style.transform='scale(1.4)';
+    setTimeout(()=>el.style.transform='scale(1)',200);
+  },
+  updateProgress(){
+    const bar=document.getElementById('progress-bar');
+    if(bar) bar.style.width=Math.min(100,(this.round/this.totalRounds)*100)+'%';
+  },
+  endScreen(){
+    const stage=document.getElementById('stage');
+    stage.innerHTML=`
+      <div class="end-screen">
+        <h2>🎉 അഭിനന്ദനങ്ങൾ! Great job! 🎉</h2>
+        <div class="big-score">${this.score}</div>
+        <div>നിങ്ങളുടെ സ്കോർ | Your Score</div>
+        <button class="play-again" id="play-again">🔁 വീണ്ടും കളിക്കാം</button>
+      </div>`;
+    document.getElementById('play-again').onclick=()=>this.resetGame();
+    confettiBurst(120);
+  },
+  start(){}
+};
+
+const QuizEngine = Object.assign(Object.create(KATF),{
+  start(){
+    this.score=0; this.round=0;
+    this.pool=shuffle(this.cfg.items).slice(0, this.cfg.rounds||this.cfg.items.length);
+    this.totalRounds=this.pool.length;
+    this.next();
+  },
+  next(){
+    if(this.round>=this.pool.length){ this.endScreen(); return; }
+    const item=this.pool[this.round];
+    this.updateProgress();
+    const stage=document.getElementById('stage');
+    let speakBtn='';
+    if(item.speak) speakBtn=`<button class="speak-btn" id="speak-btn">🔊</button>`;
+    stage.innerHTML=`
+      ${speakBtn}
+      <div class="prompt-sub">${this.cfg.promptLabel||'ഇത് ഏതാണ്?'}</div>
+      <div class="prompt-box${arCls(item.prompt)}">${item.emoji? '<span class="emoji-tile">'+item.emoji+'</span><br>':''}${item.prompt}</div>
+      <div class="opt-grid" id="opt-grid"></div>
+      <div class="feedback" id="feedback"></div>
+    `;
+    if(item.speak){ document.getElementById('speak-btn').onclick=()=>speakArabic(item.speak); if(item.autoSpeak!==false) speakArabic(item.speak); }
+    const grid=document.getElementById('opt-grid');
+    const opts=shuffle(item.options);
+    opts.forEach(o=>{
+      const b=document.createElement('button');
+      b.className='opt-btn'+arCls(o.label);
+      b.innerHTML=(o.emoji?o.emoji+'<br>':'')+o.label;
+      b.onclick=()=>this.answer(b,o,item);
+      grid.appendChild(b);
+    });
+  },
+  answer(btn,opt,item){
+    const grid=document.getElementById('opt-grid');
+    [...grid.children].forEach(c=>c.onclick=null);
+    const fb=document.getElementById('feedback');
+    if(opt.correct){
+      btn.classList.add('correct'); fb.textContent='✅ കൃത്യമായി! Correct!'; fb.className='feedback good'; this.addScore(10);
+    }else{
+      btn.classList.add('wrong'); fb.textContent='❌ വീണ്ടും ശ്രമിക്കൂ! Try again next time'; fb.className='feedback bad';
+      [...grid.children].forEach(c=>{ if(c.textContent.includes(item.options.find(x=>x.correct).label)) c.classList.add('correct'); });
+    }
+    this.round++;
+    setTimeout(()=>this.next(), 1200);
+  }
+});
+
+const MatchEngine = Object.assign(Object.create(KATF),{
+  start(){
+    this.score=0; this.round=0;
+    const n=Math.min(this.cfg.items.length, this.cfg.setSize||6);
+    this.set=shuffle(this.cfg.items).slice(0,n);
+    this.totalRounds=this.set.length; this.matched=0; this.selectedLeft=null;
+    const stage=document.getElementById('stage');
+    stage.innerHTML=`
+      <div class="prompt-sub">${this.cfg.promptLabel||'ജോടി ചേർക്കൂ! Match the pairs'}</div>
+      <div class="pair-grid"><div class="pair-col" id="col-left"></div><div class="pair-col" id="col-right"></div></div>
+      <div class="feedback" id="feedback"></div>
+    `;
+    const colL=document.getElementById('col-left'); const colR=document.getElementById('col-right');
+    shuffle(this.set).forEach((it,i)=>{
+      const l=document.createElement('div'); l.className='pair-item'+arCls(it.left);
+      l.textContent=(it.leftEmoji?it.leftEmoji+' ':'')+it.left;
+      l.onclick=()=>this.pick(l,it,'left'); colL.appendChild(l);
+    });
+    shuffle(this.set).forEach((it)=>{
+      const r=document.createElement('div'); r.className='pair-item'+arCls(it.right); r.textContent=it.right;
+      r.onclick=()=>this.pick(r,it,'right'); colR.appendChild(r);
+    });
+    this.updateProgress();
+  },
+  pick(el,item,side){
+    if(el.classList.contains('matched')) return;
+    if(side==='left'){
+      document.querySelectorAll('.pair-item.selected').forEach(x=>x.classList.remove('selected'));
+      el.classList.add('selected'); this.selectedLeft={el,item};
+    }else{
+      if(!this.selectedLeft) return;
+      const fb=document.getElementById('feedback');
+      if(this.selectedLeft.item.right===item.right){
+        this.selectedLeft.el.classList.remove('selected'); this.selectedLeft.el.classList.add('matched'); el.classList.add('matched');
+        fb.textContent='✅ കൃത്യമായി!'; fb.className='feedback good';
+        this.addScore(10); this.round++; this.matched++; this.updateProgress();
+        this.selectedLeft=null;
+        if(this.matched>=this.set.length) setTimeout(()=>this.endScreen(),700);
+      }else{
+        fb.textContent='❌ ശരിയല്ല, വീണ്ടും!'; fb.className='feedback bad';
+        el.classList.add('wrong'); setTimeout(()=>el.classList.remove('wrong'),450);
+      }
+    }
+  }
+});
+
+const SequenceEngine = Object.assign(Object.create(KATF),{
+  start(){
+    this.score=0; this.round=0;
+    this.pool=shuffle(this.cfg.items).slice(0, this.cfg.rounds||this.cfg.items.length);
+    this.totalRounds=this.pool.length;
+    this.next();
+  },
+  next(){
+    if(this.round>=this.pool.length){ this.endScreen(); return; }
+    const item=this.pool[this.round]; this.placed=[]; this.updateProgress();
+    const stage=document.getElementById('stage');
+    stage.innerHTML=`
+      <div class="prompt-sub">${this.cfg.promptLabel||'ശരിയായ ക്രമത്തിൽ ക്ലിക്ക് ചെയ്യൂ'}</div>
+      ${item.hint?`<div class="prompt-box" style="font-size:20px;">${item.hint}</div>`:''}
+      <div class="seq-row" id="seq-row"></div>
+      <div class="seq-pool" id="seq-pool"></div>
+      <div class="feedback" id="feedback"></div>
+    `;
+    const pool=document.getElementById('seq-pool');
+    shuffle(item.tiles.map((t,i)=>({t,i}))).forEach(obj=>{
+      const b=document.createElement('button'); b.className='seq-tile'+arCls(obj.t); b.textContent=obj.t;
+      b.onclick=()=>{
+        if(b.classList.contains('placed'))return;
+        b.classList.add('placed'); this.placed.push(obj.i);
+        const row=document.getElementById('seq-row');
+        const tag=document.createElement('span'); tag.className='seq-tile'+arCls(obj.t); tag.textContent=obj.t;
+        row.appendChild(tag);
+        if(this.placed.length===item.tiles.length) this.check(item);
+      };
+      pool.appendChild(b);
+    });
+  },
+  check(item){
+    const correct=this.placed.every((v,i)=>v===i);
+    const fb=document.getElementById('feedback');
+    if(correct){ fb.textContent='✅ കൃത്യമായി!'; fb.className='feedback good'; this.addScore(15);}
+    else{ fb.textContent='❌ ക്രമം തെറ്റി, ശരിയായ ഉത്തരം: '+item.tiles.join(' '); fb.className='feedback bad'; }
+    this.round++;
+    setTimeout(()=>this.next(),1500);
+  }
+});
+
+const SortEngine = Object.assign(Object.create(KATF),{
+  start(){
+    this.score=0; this.round=0;
+    this.items=shuffle(this.cfg.items).slice(0, this.cfg.rounds||this.cfg.items.length);
+    this.totalRounds=this.items.length; this.doneCount=0; this.selected=null;
+    const stage=document.getElementById('stage');
+    stage.innerHTML=`
+      <div class="prompt-sub">${this.cfg.promptLabel||'ശരിയായ കൂട്ടയിലേക്ക് ഇടൂ'}</div>
+      <div class="sort-pool" id="sort-pool"></div>
+      <div class="basket-row" id="basket-row"></div>
+      <div class="feedback" id="feedback"></div>
+    `;
+    const pool=document.getElementById('sort-pool');
+    this.items.forEach((it,idx)=>{
+      const t=document.createElement('div'); t.className='sort-tile arabic';
+      t.innerHTML=(it.emoji?it.emoji+'<br>':'')+it.label; t.dataset.idx=idx;
+      t.onclick=()=>{
+        document.querySelectorAll('.sort-tile.selected').forEach(x=>x.classList.remove('selected'));
+        t.classList.add('selected'); this.selected=it; this.selectedEl=t;
+      };
+      pool.appendChild(t);
+    });
+    const row=document.getElementById('basket-row');
+    this.cfg.buckets.forEach(bk=>{
+      const b=document.createElement('div'); b.className='basket arabic';
+      b.innerHTML=`<div style="font-size:30px;">${bk.emoji||'📦'}</div>${bk.label}`;
+      b.onclick=()=>this.drop(bk); row.appendChild(b);
+    });
+    this.updateProgress();
+  },
+  drop(bk){
+    if(!this.selected) return;
+    const fb=document.getElementById('feedback');
+    if(this.selected.bucket===bk.id){
+      fb.textContent='✅ ശരി!'; fb.className='feedback good';
+      this.addScore(10); this.selectedEl.classList.add('gone'); this.doneCount++; this.round++; this.updateProgress();
+    }else{
+      fb.textContent='❌ അല്ല, വീണ്ടും ശ്രമിക്കൂ!'; fb.className='feedback bad';
+    }
+    this.selected=null;
+    if(this.doneCount>=this.items.length) setTimeout(()=>this.endScreen(),700);
+  }
+});
+
+const ENGINES = {quiz:QuizEngine, match:MatchEngine, sequence:SequenceEngine, sort:SortEngine};
+
+</script>
+<script>
+
+/* ---------------- Balloon ---------------- */
+function startBalloon(){
+  const K=CustomHost;
+  clearInterval(K.spawnTimer); clearInterval(K.gameTimer);
+  K.score=0; K.timeLeft=60; K.popped=0;
+  document.getElementById('score-val').textContent=0;
+  const field0=document.getElementById('stage');
+  field0.innerHTML=`
+    <div class="target-panel">
+      <div class="prompt-sub">🎯 ഈ അക്ഷരമുള്ള ബലൂൺ പൊട്ടിക്കൂ | Pop the balloon with this letter</div>
+      <button class="speak-btn" id="speak-btn">🔊</button>
+      <span class="target-letter arabic" id="target-letter">ا</span>
+      <div style="margin-top:6px;" class="timer-pill">⏱️ <span id="timer">60</span>s</div>
+    </div>
+    <div id="balloon-field"></div>
+    <div class="feedback" id="feedback"></div>
+  `;
+  const LETTERS=["ا","ب","ت","ث","ج","ح","خ","د","ر","س","ش","ص","ع","ف","ق","ك","ل","م","ن","ه","و","ي"];
+  const COLORS=["#ff6b6b","#ffd93d","#2ee6a6","#38bdf8","#a78bfa","#ff9f6b","#4ecdc4"];
+  function pickTarget(){
+    K.target=LETTERS[Math.floor(Math.random()*LETTERS.length)];
+    document.getElementById('target-letter').textContent=K.target;
+    speakArabic(K.target);
+  }
+  function spawnBalloon(){
+    const field=document.getElementById('balloon-field'); if(!field) return;
+    const b=document.createElement('div');
+    const letter=Math.random()<0.35 ? K.target : LETTERS[Math.floor(Math.random()*LETTERS.length)];
+    b.className='balloon arabic'; b.textContent=letter;
+    b.style.left=(5+Math.random()*80)+'%';
+    b.style.background=COLORS[Math.floor(Math.random()*COLORS.length)];
+    b.style.setProperty('--drift',(Math.random()*80-40)+'px');
+    b.style.animationDuration=(5+Math.random()*2.5)+'s';
+    b.onclick=()=>{
+      b.classList.add('pop');
+      const fb=document.getElementById('feedback');
+      if(letter===K.target){
+        K.addScore(10); K.popped++;
+        fb.textContent='✅ കൃത്യമായി!'; fb.className='feedback good';
+        pickTarget();
+      }else{
+        fb.textContent='❌ ഇത് ' + K.target + ' അല്ല!'; fb.className='feedback bad';
+      }
+      setTimeout(()=>b.remove(),350);
+    };
+    b.addEventListener('animationend',()=>{ if(!b.classList.contains('pop')) b.remove(); });
+    field.appendChild(b);
+  }
+  pickTarget();
+  K.spawnTimer=setInterval(spawnBalloon,900);
+  K.gameTimer=setInterval(()=>{
+    K.timeLeft--; document.getElementById('timer').textContent=K.timeLeft;
+    if(K.timeLeft<=0){
+      clearInterval(K.spawnTimer); clearInterval(K.gameTimer);
+      const stage=document.getElementById('stage');
+      stage.innerHTML=`<div class="end-screen"><h2>🎉 സമയം കഴിഞ്ഞു! Time's up! 🎉</h2>
+        <div style="font-size:20px;margin-bottom:6px;">പൊട്ടിച്ച ബലൂണുകൾ: ${K.popped}</div>
+        <div class="big-score">${K.score}</div><div>നിങ്ങളുടെ സ്കോർ | Your Score</div>
+        <button class="play-again" id="play-again">🔁 വീണ്ടും കളിക്കാം</button></div>`;
+      document.getElementById('play-again').onclick=()=>startBalloon();
+      confettiBurst(120);
+    }
+  },1000);
+  document.getElementById('speak-btn').onclick=()=>speakArabic(K.target);
+}
+
+/* ---------------- Letter Tracing ---------------- */
+const TRACE_LETTERS=[
+  {ch:"ا",name:"അലിഫ്"},{ch:"ب",name:"ബാ"},{ch:"ت",name:"താ"},{ch:"ج",name:"ജീം"},
+  {ch:"د",name:"ദാൽ"},{ch:"ر",name:"റാ"},{ch:"س",name:"സീൻ"},{ch:"ع",name:"ഐൻ"},
+  {ch:"ف",name:"ഫാ"},{ch:"ك",name:"കാഫ്"},{ch:"ل",name:"ലാം"},{ch:"م",name:"മീം"},
+  {ch:"ن",name:"നൂൻ"},{ch:"ه",name:"ഹാ"},{ch:"و",name:"വാവ്"},{ch:"ي",name:"യാ"}
+];
+function startTracing(){
+  const K=CustomHost; K.score=0; K.traceIdx=0;
+  document.getElementById('score-val').textContent=0;
+  const stage=document.getElementById('stage');
+  stage.innerHTML=`
+    <div class="prompt-sub">✍️ ഡോട്ടുകൾക്ക് മുകളിലൂടെ വരച്ച് അക്ഷരം എഴുതൂ | Trace the letter</div>
+    <div class="trace-wrap">
+      <button class="speak-btn" id="speak-btn">🔊</button>
+      <canvas id="trace-canvas" width="420" height="420"></canvas>
+      <div class="trace-controls">
+        <button class="nav-btn" id="clear-btn">🧹 മായ്ക്കൂ</button>
+        <button class="nav-btn" id="next-btn">✅ കഴിഞ്ഞു, അടുത്തത്</button>
+      </div>
+    </div>
+    <div class="feedback" id="feedback"></div>
+  `;
+  loadTraceLetter();
+}
+function loadTraceLetter(){
+  const K=CustomHost;
+  const canvas=document.getElementById('trace-canvas'); const ctx=canvas.getContext('2d');
+  const item=TRACE_LETTERS[K.traceIdx % TRACE_LETTERS.length];
+  function drawGuide(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.font='bold 300px "Noto Naskh Arabic", serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.strokeStyle='#bcd9ee'; ctx.lineWidth=2; ctx.setLineDash([6,8]);
+    ctx.strokeText(item.ch, canvas.width/2, canvas.height/2+20);
+    ctx.setLineDash([]);
+  }
+  if(document.fonts && document.fonts.load){
+    document.fonts.load('bold 300px "Noto Naskh Arabic"').then(drawGuide).catch(drawGuide);
+  }
+  drawGuide();
+  const fb=document.getElementById('feedback'); fb.textContent=''; fb.className='feedback';
+  document.getElementById('speak-btn').onclick=()=>speakArabic(item.ch);
+  speakArabic(item.ch);
+  let drawing=false, lastX=0,lastY=0;
+  ctx.strokeStyle='#0ea5e9'; ctx.lineWidth=10; ctx.lineCap='round'; ctx.lineJoin='round';
+  function pos(e){
+    const r=canvas.getBoundingClientRect(); const t=e.touches? e.touches[0]:e;
+    return [(t.clientX-r.left)*(canvas.width/r.width), (t.clientY-r.top)*(canvas.height/r.height)];
+  }
+  function down(e){ drawing=true; [lastX,lastY]=pos(e); e.preventDefault(); }
+  function move(e){
+    if(!drawing) return;
+    const [x,y]=pos(e);
+    ctx.beginPath(); ctx.moveTo(lastX,lastY); ctx.lineTo(x,y); ctx.stroke();
+    [lastX,lastY]=[x,y]; e.preventDefault();
+  }
+  function up(){ drawing=false; }
+  canvas.onmousedown=down; canvas.onmousemove=move; window.onmouseup=up;
+  canvas.ontouchstart=down; canvas.ontouchmove=move; canvas.ontouchend=up;
+  document.getElementById('clear-btn').onclick=()=>loadTraceLetter();
+  document.getElementById('next-btn').onclick=()=>{
+    K.addScore(10);
+    fb.textContent='✅ കൊള്ളാം! ' + item.name + ' എഴുതി പൂർത്തിയാക്കി!'; fb.className='feedback good';
+    K.traceIdx++;
+    setTimeout(()=>{
+      if(K.traceIdx>=TRACE_LETTERS.length){ K.endScreen(); }
+      else loadTraceLetter();
+    },700);
+  };
+}
+
+/* ---------------- Word Runner ---------------- */
+function startRunner(){
+  const K=CustomHost;
+  clearInterval(K.spawnTimer); clearInterval(K.gameTimer);
+  K.score=0; K.timeLeft=60; K.hits=0;
+  document.getElementById('score-val').textContent=0;
+  const stage=document.getElementById('stage');
+  stage.innerHTML=`
+    <div class="target-panel">
+      <div class="prompt-sub">🎯 ഈ വാക്ക് ഓടിവരുമ്പോൾ ക്ലിക്ക് ചെയ്യൂ | Click this word when it runs by</div>
+      <button class="speak-btn" id="speak-btn">🔊</button>
+      <span class="target-letter arabic" id="target-word" style="font-size:38px;">بيت</span>
+      <div style="margin-top:6px;font-weight:800;">⏱️ <span id="timer">60</span>s</div>
+    </div>
+    <div id="runner-field"></div>
+    <div class="feedback" id="feedback"></div>
+  `;
+  const WORDS=["بيت","قلم","كتاب","شمس","قمر","ولد","بنت","باب","ماء","سيارة","شجرة","مدرسة","قطة","كلب"];
+  const COLORS=["#ff6b6b","#ffd93d","#2ee6a6","#38bdf8","#a78bfa","#ff9f6b"];
+  function pickTarget(){
+    K.target=WORDS[Math.floor(Math.random()*WORDS.length)];
+    document.getElementById('target-word').textContent=K.target;
+    speakArabic(K.target);
+  }
+  function spawnWord(){
+    const field=document.getElementById('runner-field'); if(!field) return;
+    const w=document.createElement('div');
+    const word=Math.random()<0.4 ? K.target : WORDS[Math.floor(Math.random()*WORDS.length)];
+    w.className='runner-word arabic'; w.textContent=word;
+    w.style.setProperty('--lane',(8+Math.random()*75)+'%');
+    w.style.background=COLORS[Math.floor(Math.random()*COLORS.length)]; w.style.color='#083049';
+    w.style.animationDuration=(4.5+Math.random()*2.5)+'s';
+    w.onclick=()=>{
+      const fb=document.getElementById('feedback');
+      if(word===K.target){
+        w.classList.add('hit'); K.addScore(10); K.hits++;
+        fb.textContent='✅ കൃത്യമായി!'; fb.className='feedback good'; pickTarget();
+      }else{
+        fb.textContent='❌ അത് ' + K.target + ' അല്ല!'; fb.className='feedback bad';
+      }
+      setTimeout(()=>w.remove(),300);
+    };
+    w.addEventListener('animationend',()=>w.remove());
+    field.appendChild(w);
+  }
+  pickTarget();
+  K.spawnTimer=setInterval(spawnWord,1000);
+  K.gameTimer=setInterval(()=>{
+    K.timeLeft--; document.getElementById('timer').textContent=K.timeLeft;
+    if(K.timeLeft<=0){
+      clearInterval(K.spawnTimer); clearInterval(K.gameTimer);
+      const stage=document.getElementById('stage');
+      stage.innerHTML=`<div class="end-screen"><h2>🎉 സമയം കഴിഞ്ഞു! Time's up! 🎉</h2>
+        <div style="font-size:20px;margin-bottom:6px;">ശരിയായി പിടിച്ചത്: ${K.hits}</div>
+        <div class="big-score">${K.score}</div><div>നിങ്ങളുടെ സ്കോർ | Your Score</div>
+        <button class="play-again" id="play-again">🔁 വീണ്ടും കളിക്കാം</button></div>`;
+      document.getElementById('play-again').onclick=()=>startRunner();
+      confettiBurst(120);
+    }
+  },1000);
+  document.getElementById('speak-btn').onclick=()=>speakArabic(K.target);
+}
+
+/* ---------------- Crossword ---------------- */
+const CROSSWORD_CLUES=[
+  {clue:"📖 = പുസ്തകം", word:"كتاب"},{clue:"🖊️ = പേന", word:"قلم"},
+  {clue:"🏠 = വീട്", word:"بيت"},{clue:"☀️ = സൂര്യൻ", word:"شمس"},
+  {clue:"🌙 = ചന്ദ്രൻ", word:"قمر"},{clue:"🐈 = പൂച്ച", word:"قطة"},
+  {clue:"🚪 = വാതിൽ", word:"باب"},{clue:"💧 = വെള്ളം", word:"ماء"}
+];
+function startCrossword(){
+  const K=CustomHost; K.score=0; K.cwSolved=0;
+  document.getElementById('score-val').textContent=0;
+  const stage=document.getElementById('stage');
+  stage.innerHTML=`
+    <div class="prompt-sub">🔠 സൂചന വായിച്ച് ബോക്സുകളിൽ ശരിയായ അറബി അക്ഷരങ്ങൾ ടൈപ്പ് ചെയ്യൂ</div>
+    <div id="clue-list"></div>
+    <div class="feedback" id="feedback"></div>
+  `;
+  const list=document.getElementById('clue-list');
+  K.cwSet=shuffle(CROSSWORD_CLUES).slice(0,6);
+  K.cwSet.forEach((c,ci)=>{
+    const card=document.createElement('div'); card.className='clue-card';
+    let boxes=''; const letters=[...c.word];
+    letters.forEach((l,i)=>{ boxes+=`<input maxlength="1" class="box-input arabic" data-ci="${ci}" data-i="${i}">`; });
+    card.innerHTML=`<div class="clue-text">${ci+1}. ${c.clue}</div><div class="boxes">${boxes}</div>
+      <div class="check-row"><button class="nav-btn" data-check="${ci}">✅ പരിശോധിക്കൂ</button></div>`;
+    list.appendChild(card);
+  });
+  list.querySelectorAll('[data-check]').forEach(btn=>{
+    btn.onclick=()=>checkCrosswordRow(parseInt(btn.dataset.check));
+  });
+}
+function checkCrosswordRow(ci){
+  const K=CustomHost;
+  const item=K.cwSet[ci]; const letters=[...item.word];
+  const inputs=[...document.querySelectorAll(`.box-input[data-ci="${ci}"]`)];
+  let allGood=true;
+  inputs.forEach((inp,i)=>{
+    if(inp.value===letters[i]){ inp.classList.add('good'); inp.classList.remove('bad'); }
+    else{ inp.classList.add('bad'); inp.classList.remove('good'); allGood=false; }
+  });
+  const fb=document.getElementById('feedback');
+  if(allGood){
+    fb.textContent='✅ കൃത്യമായി! Correct word!'; fb.className='feedback good';
+    if(!item.done){ K.addScore(15); item.done=true; K.cwSolved++; }
+    if(K.cwSolved>=K.cwSet.length) setTimeout(()=>K.endScreen(),700);
+  }else{
+    fb.textContent='❌ ചില അക്ഷരങ്ങൾ തെറ്റാണ്, വീണ്ടും ശ്രമിക്കൂ'; fb.className='feedback bad';
+  }
+}
+
+const CustomHost = Object.assign(Object.create(KATF),{
+  resetGame(){
+    clearInterval(this.spawnTimer); clearInterval(this.gameTimer);
+    this.score=0; document.getElementById('score-val').textContent=0;
+    this.start();
+  }
+});
+const CUSTOM_STARTERS = { g01: startBalloon, g06: startTracing, g11: startRunner, g30: startCrossword };
+
+</script>
+<script>
+
+let CURRENT = null;
+
+function showGame(id){
+  const g = GAME_REGISTRY[id];
+  if(!g) return;
+  document.getElementById('home-section').style.display='none';
+  document.getElementById('game-section').style.display='block';
+  KATF.setGameHeader(g.title);
+  if(g.engine==='custom'){
+    CustomHost.score=0; CustomHost.round=0;
+    CustomHost.start = CUSTOM_STARTERS[id];
+    CURRENT = CustomHost;
+  }else{
+    const engine = ENGINES[g.engine];
+    engine.cfg = g.config;
+    CURRENT = engine;
+  }
+  CURRENT.start();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function showHome(){
+  if(CustomHost.spawnTimer) clearInterval(CustomHost.spawnTimer);
+  if(CustomHost.gameTimer) clearInterval(CustomHost.gameTimer);
+  try{ speechSynthesis.cancel(); }catch(e){}
+  document.getElementById('game-section').style.display='none';
+  document.getElementById('home-section').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  KATF.buildShell();
+});
+
+</script>
+</body>
+</html>
